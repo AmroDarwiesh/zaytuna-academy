@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#14532D" />
+<meta name="description" content="Zaytuna Academy — Learn. Build. Grow. A cohort-based academy for coding, AI and careers." />
+<title>Zaytuna Academy — Learn. Build. Grow.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root{
+  --emerald:#14532D;
+  --green:#16A34A;
+  --green-700:#15803D;
+  --green-800:#166534;
+  --light-green:#DCFCE7;
+  --xlight-green:#F0FDF4;
+  --white:#FFFFFF;
+  --bg:#F8FAF8;
+  --gold:#D4AF37;
+  --gold-soft:#FBF4DD;
+  --text:#17251C;
+  --muted:#64748B;
+  --disabled:#9CA3AF;
+  --border:#E5E7EB;
+  --danger:#DC2626;
+  --danger-soft:#FEF2F2;
+  --warn:#B45309;
+  --warn-soft:#FFFBEB;
+  --info:#1D4ED8;
+  --info-soft:#EFF6FF;
+
+  --radius-sm:10px;
+  --radius:16px;
+  --radius-lg:22px;
+  --radius-xl:28px;
+
+  --shadow-xs:0 1px 2px rgba(23,37,28,.06);
+  --shadow-sm:0 2px 8px rgba(23,37,28,.06);
+  --shadow:0 8px 24px -8px rgba(23,37,28,.14);
+  --shadow-lg:0 24px 48px -16px rgba(23,37,28,.22);
+
+  --sb-w:264px;
+  --sb-w-collapsed:82px;
+  --ease:cubic-bezier(.4,0,.2,1);
+
+  --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{list-style:none;padding:0}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none !important}
+::selection{background:var(--light-green);color:var(--emerald)}
+
+:focus-visible{outline:3px solid #22C55E;outline-offset:2px;border-radius:8px;}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+.ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;}
+.ic--sm{width:16px;height:16px;stroke-width:2}
+.ic--lg{width:24px;height:24px}
+.ic--xl{width:30px;height:30px}
+
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.tiny{font-size:11.5px}
+.strong{font-weight:700}
+.row{display:flex;align-items:center;gap:10px}
+.row--between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.wrap{flex-wrap:wrap}
+.grow{flex:1}
+.center{text-align:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:var(--radius-sm);font-weight:600;font-size:14px;letter-spacing:.1px;border:1px solid transparent;transition:transform .18s var(--ease),background .18s var(--ease),box-shadow .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease);white-space:nowrap;min-height:44px;}
+.btn:active{transform:scale(.975)}
+.btn--primary{background:var(--green);color:#fff;box-shadow:0 6px 16px -6px rgba(22,163,74,.6)}
+.btn--primary:hover{background:var(--green-700);box-shadow:0 10px 22px -8px rgba(22,163,74,.65)}
+.btn--dark{background:var(--emerald);color:#fff}
+.btn--dark:hover{background:#0e3d21}
+.btn--gold{background:var(--gold);color:#3d2f00}
+.btn--gold:hover{filter:brightness(1.05)}
+.btn--outline{background:var(--white);border-color:var(--border);color:var(--text)}
+.btn--outline:hover{border-color:#cbd5cf;background:var(--xlight-green)}
+.btn--ghost{background:transparent;color:var(--muted)}
+.btn--ghost:hover{background:var(--light-green);color:var(--emerald)}
+.btn--danger{background:var(--danger-soft);color:var(--danger);border-color:#FECACA}
+.btn--danger:hover{background:#FEE2E2}
+.btn--sm{padding:8px 13px;font-size:13px;min-height:38px;border-radius:9px}
+.btn--block{width:100%}
+.btn:disabled,.btn[aria-disabled="true"]{background:#F1F5F3;color:var(--disabled);border-color:var(--border);box-shadow:none;cursor:not-allowed;transform:none;}
+
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:var(--white);border:1px solid var(--border);color:var(--muted);transition:all .18s var(--ease);position:relative;}
+.icon-btn:hover{background:var(--xlight-green);color:var(--emerald);border-color:#CDEBD8}
+
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;background:var(--light-green);color:var(--green-800);border:1px solid #C7F0D6;}
+.chip--gold{background:var(--gold-soft);color:#7a5c00;border-color:#EFE0AE}
+.chip--muted{background:#F1F5F3;color:var(--muted);border-color:var(--border)}
+.chip--ghost{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)}
+
+.status-pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;padding:4px 10px;border-radius:999px;}
+.status-pill--live{background:#FEE2E2;color:#B91C1C}
+.status-pill--upcoming{background:var(--light-green);color:var(--green-800)}
+.status-pill--completed{background:#EEF2F0;color:var(--muted)}
+.status-pill--cancelled{background:#FEE2E2;color:#B91C1C}
+.status-pill--pending{background:var(--warn-soft);color:var(--warn)}
+.status-pill--submitted{background:var(--info-soft);color:var(--info)}
+.status-pill--approved{background:var(--light-green);color:var(--green-800)}
+.status-pill--revision{background:#FFF1F2;color:#BE123C}
+.status-pill--overdue{background:#FEE2E2;color:#B91C1C}
+
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.dot--pulse{animation:pulseDot 1.6s infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(185,28,28,.55);opacity:1}60%{box-shadow:0 0 0 6px rgba(185,28,28,0);opacity:.75}}
+
+.login-screen{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1fr;background:var(--bg);}
+.login-visual{position:relative;overflow:hidden;display:none;background:linear-gradient(150deg,#14532D 0%,#17603A 45%,#16A34A 130%);color:#fff;padding:52px 56px;flex-direction:column;justify-content:space-between;}
+.lv-orb{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%);}
+.lv-orb--1{width:460px;height:460px;right:-160px;top:-140px}
+.lv-orb--2{width:340px;height:340px;left:-130px;bottom:-120px;background:radial-gradient(circle at 40% 40%,rgba(212,175,55,.22),rgba(212,175,55,0) 70%)}
+.login-visual-inner{position:relative;z-index:1;max-width:480px}
+.lv-title{font-size:clamp(32px,4vw,46px);font-weight:800;line-height:1.08;letter-spacing:-1.2px;margin:36px 0 16px;}
+.lv-sub{color:rgba(255,255,255,.82);font-size:16px;line-height:1.65;max-width:420px}
+.lv-points{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+.lv-points li{display:flex;align-items:center;gap:12px;font-size:14.5px;color:rgba(255,255,255,.94);font-weight:500}
+.lv-points .ic{color:#A7F3C4}
+.lv-stats{display:flex;gap:34px;margin-top:44px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16)}
+.lv-stats div{display:flex;flex-direction:column}
+.lv-stats strong{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.lv-stats span{font-size:12px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.7px}
+
+.login-form-wrap{display:flex;align-items:center;justify-content:center;padding:32px 20px 56px;}
+.login-card{width:100%;max-width:430px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);padding:30px 26px 32px;box-shadow:var(--shadow);animation:riseIn .5s var(--ease) both;}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.login-card h2{font-size:26px;font-weight:800;letter-spacing:-.7px;margin-bottom:6px}
+.demo-notice{display:flex;gap:10px;align-items:flex-start;background:var(--xlight-green);border:1px dashed #BBEBCB;border-radius:12px;padding:12px 14px;margin:20px 0 22px;font-size:12.5px;color:var(--green-800);line-height:1.6;}
+.demo-notice .ic{color:var(--green);margin-top:1px}
+
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--text)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap .ic{position:absolute;left:14px;color:var(--disabled);pointer-events:none;transition:color .18s}
+.input-wrap input{padding-left:44px}
+.input-wrap.has-toggle input{padding-right:48px}
+.input, .field input, .field select, .field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;background:#fff;font-size:14.5px;transition:border-color .18s,box-shadow .18s,background .18s;min-height:48px;}
+.field textarea{min-height:130px;resize:vertical;line-height:1.6}
+.field input::placeholder,.field textarea::placeholder{color:#A9B4AE}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(22,163,74,.14);}
+.input-wrap:focus-within .ic{color:var(--green)}
+.field.has-error input,.field.has-error textarea,.field.has-error select{border-color:var(--danger);box-shadow:0 0 0 4px rgba(220,38,38,.1)}
+.field-error{display:none;font-size:12.5px;color:var(--danger);margin-top:6px;font-weight:500;align-items:center;gap:5px;}
+.field.has-error .field-error{display:flex}
+.toggle-pw{position:absolute;right:6px;width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--muted);}
+.toggle-pw:hover{background:var(--xlight-green);color:var(--emerald)}
+
+.login-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 22px;flex-wrap:wrap}
+.checkbox{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted);cursor:pointer;user-select:none}
+.checkbox input{width:18px;height:18px;accent-color:var(--green);cursor:pointer;border-radius:5px;margin:0;}
+.link{color:var(--green-700);font-weight:600;font-size:13.5px;transition:color .15s}
+.link:hover{color:var(--emerald);text-decoration:underline}
+.login-foot{margin-top:26px;text-align:center;font-size:11.5px;color:var(--disabled);line-height:1.6}
+
+.app{min-height:100vh;display:flex;background:var(--bg)}
+
+.sidebar{display:none;flex-direction:column;width:var(--sb-w);flex:0 0 var(--sb-w);background:var(--white);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;height:100dvh;padding:22px 14px 18px;transition:width .3s var(--ease),flex-basis .3s var(--ease),padding .3s var(--ease);z-index:40;}
+body.sb-collapsed .sidebar{width:var(--sb-w-collapsed);flex-basis:var(--sb-w-collapsed);padding-left:10px;padding-right:10px}
+
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 0;overflow:hidden}
+.logo-mark{width:38px;height:38px;flex:0 0 auto;border-radius:11px;box-shadow:0 4px 12px -4px rgba(20,83,45,.5)}
+.brand-text{display:flex;flex-direction:column;line-height:1.1;white-space:nowrap}
+.brand-text b{font-size:15.5px;font-weight:800;letter-spacing:-.3px;color:var(--text)}
+.brand-text small{font-size:9.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--green);font-weight:700}
+.brand--light .brand-text b{color:#fff}
+.brand--light .brand-text small{color:#A7F3C4}
+body.sb-collapsed .brand-text{display:none}
+
+.sb-nav{margin-top:30px;display:flex;flex-direction:column;gap:5px;flex:1}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:12px;font-size:14px;font-weight:600;color:var(--muted);transition:all .18s var(--ease);position:relative;overflow:hidden;white-space:nowrap;width:100%;text-align:left;}
+.nav-item:hover{background:var(--xlight-green);color:var(--emerald)}
+.nav-item.is-active{background:var(--light-green);color:var(--green-800)}
+.nav-item.is-active::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:3.5px;height:20px;border-radius:0 4px 4px 0;background:var(--green);}
+.nav-item .ic{flex:0 0 auto}
+body.sb-collapsed .nav-item span{display:none}
+body.sb-collapsed .nav-item{justify-content:center;padding:11px}
+
+.sb-foot{padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:5px}
+.sb-collapse{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--disabled);white-space:nowrap;}
+.sb-collapse:hover{background:#F4F7F5;color:var(--muted)}
+body.sb-collapsed .sb-collapse span{display:none}
+body.sb-collapsed .sb-collapse{justify-content:center}
+body.sb-collapsed .sb-collapse .ic{transform:rotate(180deg)}
+.sb-collapse .ic{transition:transform .3s var(--ease)}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;background:rgba(248,250,248,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.tb-brand{display:flex;align-items:center;gap:9px}
+.tb-brand .logo-mark{width:32px;height:32px;border-radius:9px}
+.page-title{font-size:18px;font-weight:800;letter-spacing:-.4px;line-height:1.2}
+.page-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.tb-right{display:flex;align-items:center;gap:8px}
+.notif-badge{position:absolute;top:5px;right:5px;min-width:18px;height:18px;padding:0 5px;display:flex;align-items:center;justify-content:center;background:var(--danger);color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;border:2px solid var(--bg);}
+.notif-badge[hidden]{display:none}
+.avatar-btn{width:42px;height:42px;border-radius:12px;overflow:hidden;flex:0 0 auto;border:2px solid var(--light-green);background:var(--light-green);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--green-800);font-size:14px;transition:transform .18s var(--ease),box-shadow .18s var(--ease);}
+.avatar-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px -6px rgba(20,83,45,.4)}
+.avatar-btn img{width:100%;height:100%;object-fit:cover}
+
+.content{flex:1;width:100%;max-width:1320px;margin:0 auto;padding:18px 16px 104px;}
+.view{animation:viewIn .34s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-xs);}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.card-head h3{font-size:15.5px;font-weight:800;letter-spacing:-.3px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:26px 0 14px;flex-wrap:wrap}
+.section-head h3{font-size:17px;font-weight:800;letter-spacing:-.4px}
+.section-head p{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+.hero-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#14532D 0%,#1A6B3C 55%,#16A34A 130%);color:#fff;border-radius:var(--radius-xl);padding:26px 22px;display:flex;align-items:center;justify-content:space-between;gap:22px;box-shadow:0 22px 44px -22px rgba(20,83,45,.6);}
+.hero-card::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-90px;top:-120px;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 68%);}
+.hero-card::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;left:-90px;bottom:-140px;background:radial-gradient(circle,rgba(212,175,55,.22),transparent 70%);}
+.hero-left{position:relative;z-index:1;min-width:0}
+.hero-left h2{font-size:clamp(21px,4vw,29px);font-weight:800;letter-spacing:-.9px;margin:14px 0 8px;line-height:1.15;}
+.hero-left .hero-msg{color:rgba(255,255,255,.8);font-size:13.5px;max-width:430px;line-height:1.6}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-ring{position:relative;z-index:1;flex:0 0 auto;display:none}
+.ring{width:132px;height:132px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.18);stroke-width:9}
+.ring-fg{fill:none;stroke:#A7F3C4;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1.1s var(--ease);}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.ring-label b{font-size:23px;font-weight:800;letter-spacing:-.7px;line-height:1}
+.ring-label small{font-size:9.5px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.66);margin-top:4px}
+
+.session-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.session-card{position:relative;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 18px 16px 21px;overflow:hidden;box-shadow:var(--shadow-xs);transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease);display:flex;flex-direction:column;gap:11px;}
+.session-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--border);}
+.session-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#D9E7DE}
+.session-card--live{border-color:#F6C9C9;background:linear-gradient(180deg,#FFF9F9,#fff 55%)}
+.session-card--live::before{background:linear-gradient(180deg,#EF4444,#B91C1C)}
+.session-card--upcoming::before{background:linear-gradient(180deg,var(--green),var(--green-700))}
+.session-card--completed::before{background:#CBD5CF}
+.session-card--cancelled::before{background:#E7C7C7}
+.session-card--completed{opacity:.82}
+.session-card--cancelled{opacity:.78}
+.session-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.session-num{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--green);margin-bottom:3px;}
+.session-card--live .session-num{color:#B91C1C}
+.session-title{font-size:15px;font-weight:700;letter-spacing:-.25px;line-height:1.35}
+.session-desc{font-size:12.8px;color:var(--muted);line-height:1.6}
+.session-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.3px;color:var(--muted)}
+.session-meta span{display:inline-flex;align-items:center;gap:6px}
+.session-meta .ic{width:14px;height:14px;color:var(--disabled)}
+.session-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:11px;margin-top:auto;border-top:1px dashed var(--border);flex-wrap:wrap;}
+.countdown{font-size:12px;font-weight:700;color:var(--green-800);display:inline-flex;align-items:center;gap:6px;}
+.countdown--live{color:#B91C1C}
+
+.dash-cols{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+.stat-mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.stat-mini{background:var(--xlight-green);border:1px solid #E3F5E9;border-radius:14px;padding:12px 13px;}
+.stat-mini b{display:block;font-size:19px;font-weight:800;letter-spacing:-.5px;color:var(--emerald);line-height:1.1}
+.stat-mini span{font-size:11.5px;color:var(--muted);font-weight:500}
+.progress-row{margin-bottom:15px}
+.progress-row:last-child{margin-bottom:0}
+.progress-row .pr-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:6px;font-weight:600}
+.progress-row .pr-top span:last-child{color:var(--muted);font-weight:600}
+.progress{height:9px;border-radius:999px;background:#EDF2EF;overflow:hidden}
+.progress > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green-700),#22C55E);width:0;transition:width 1s var(--ease);}
+.progress--gold > i{background:linear-gradient(90deg,#C9A227,var(--gold))}
+
+.announce{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed var(--border)}
+.announce:last-child{border-bottom:0;padding-bottom:0}
+.announce-ico{width:36px;height:36px;border-radius:11px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:var(--light-green);color:var(--green-800);}
+.announce-ico--gold{background:var(--gold-soft);color:#8a6a00}
+.announce-ico--info{background:var(--info-soft);color:var(--info)}
+.announce h4{font-size:13.5px;font-weight:700;margin-bottom:2px;letter-spacing:-.15px}
+.announce p{font-size:12.5px;color:var(--muted);line-height:1.55}
+.announce time{font-size:11px;color:var(--disabled);font-weight:600;display:block;margin-top:5px}
+
+.skeleton{background:linear-gradient(90deg,#EFF3F0 25%,#F7FAF8 37%,#EFF3F0 63%);background-size:400% 100%;animation:shimmer 1.4s ease infinite;border-radius:10px;}
+@keyframes shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.skel-card{height:186px;border-radius:var(--radius-lg)}
+
+.roadmap-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,var(--xlight-green),#fff 70%);border:1px solid #E1F3E8;}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-weight:600}
+.legend i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.legend .lg-done{background:var(--green)}
+.legend .lg-open{background:#fff;border:2.5px solid var(--green)}
+.legend .lg-lock{background:#E7EDEA;border:1.5px solid #D6DEDA}
+
+.stage{margin-top:34px}
+.stage-head{max-width:640px;margin:0 auto;text-align:center;padding:0 4px}
+.stage-num{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--green);background:var(--light-green);padding:5px 13px;border-radius:999px;margin-bottom:12px;}
+.stage-head h2{font-size:clamp(20px,3.6vw,26px);font-weight:800;letter-spacing:-.8px;line-height:1.2}
+.stage-head p{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.65}
+.stage-prog{display:flex;align-items:center;gap:11px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+.stage-prog .progress{width:min(230px,60vw)}
+.stage-prog .sp-label{font-size:12px;font-weight:700;color:var(--green-800)}
+
+.path-wrap{position:relative;margin:14px auto 0;width:100%;max-width:760px}
+.path-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.path-base{fill:none;stroke:#DCEBE2;stroke-width:8;stroke-linecap:round}
+.path-done{fill:none;stroke:url(#pathGrad);stroke-width:8;stroke-linecap:round}
+.path-nodes{position:relative;width:100%;margin:0;padding:0}
+
+.node-wrap{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:9px;width:96px;margin-left:0;will-change:transform;}
+.node{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease);border:0;}
+.node .ic{width:26px;height:26px}
+.node--completed{background:linear-gradient(160deg,#22C55E,#15803D);color:#fff;box-shadow:0 0 0 6px rgba(22,163,74,.13),0 10px 22px -8px rgba(22,163,74,.65);}
+.node--completed:hover{transform:translateY(-3px) scale(1.05)}
+.node--available{background:#fff;color:var(--green-700);border:3px solid var(--green);box-shadow:0 0 0 7px rgba(22,163,74,.12),0 10px 22px -10px rgba(22,163,74,.55);animation:nodePulse 2.6s ease-in-out infinite;}
+.node--available:hover{transform:translateY(-4px) scale(1.07);background:var(--xlight-green)}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 6px rgba(22,163,74,.12),0 10px 22px -10px rgba(22,163,74,.55)}50%{box-shadow:0 0 0 12px rgba(22,163,74,.06),0 10px 22px -10px rgba(22,163,74,.45)}}
+.node--locked{background:#EFF3F1;color:var(--disabled);border:2px solid #E1E8E4;cursor:not-allowed;box-shadow:none;}
+.node--locked:hover{transform:none}
+.node-label{font-size:11.5px;font-weight:700;line-height:1.35;text-align:center;color:var(--muted);max-width:96px;transition:color .18s;}
+.node-wrap.is-open .node-label{color:var(--green-800)}
+.node-wrap.is-locked .node-label{color:var(--disabled);font-weight:600}
+.node-state{font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--green);margin-top:-4px;}
+.node-wrap.is-locked .node-state{color:var(--disabled)}
+.node-wrap.is-done .node-state{color:var(--green-700)}
+
+.stage-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:26px auto 0;max-width:560px;}
+
+.stage-nav{position:sticky;bottom:12px;z-index:20;display:flex;gap:4px;padding:6px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:999px;box-shadow:var(--shadow);margin:30px auto 0;width:fit-content;max-width:100%;}
+.stage-nav button{padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);transition:all .2s var(--ease);white-space:nowrap;}
+.stage-nav button:hover{color:var(--emerald);background:var(--xlight-green)}
+.stage-nav button.is-active{background:var(--emerald);color:#fff;box-shadow:0 6px 14px -6px rgba(20,83,45,.7)}
+
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;-ms-overflow-style:none;margin-bottom:14px;}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:9px 15px;border-radius:999px;font-size:13px;font-weight:700;background:var(--white);border:1px solid var(--border);color:var(--muted);white-space:nowrap;transition:all .18s var(--ease);display:inline-flex;align-items:center;gap:7px;}
+.tab:hover{border-color:#CDEBD8;color:var(--emerald)}
+.tab.is-active{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.tab .count{font-size:11px;font-weight:800;background:rgba(0,0,0,.07);padding:1px 7px;border-radius:999px;}
+.tab.is-active .count{background:rgba(255,255,255,.22)}
+
+.assign-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.assign-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;display:flex;flex-direction:column;gap:11px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease);box-shadow:var(--shadow-xs);text-align:left;width:100%;}
+.assign-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#D9E7DE}
+.assign-card h4{font-size:14.8px;font-weight:700;letter-spacing:-.2px;line-height:1.35}
+.assign-lesson{font-size:11.5px;font-weight:700;color:var(--green-800);display:inline-flex;align-items:center;gap:6px;}
+.assign-card p{font-size:12.8px;color:var(--muted);line-height:1.6}
+.assign-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:11px;border-top:1px dashed var(--border);flex-wrap:wrap;}
+.due{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.due--overdue{color:var(--danger)}
+.due .ic{width:14px;height:14px}
+
+.profile-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,var(--xlight-green),#fff 68%);border:1px solid #E1F3E8;}
+.avatar-xl{width:92px;height:92px;border-radius:26px;overflow:hidden;flex:0 0 auto;background:linear-gradient(150deg,var(--emerald),var(--green));color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;letter-spacing:-1px;box-shadow:0 14px 30px -14px rgba(20,83,45,.7);position:relative;}
+.avatar-xl img{width:100%;height:100%;object-fit:cover}
+.avatar-edit{position:absolute;right:-6px;bottom:-6px;width:34px;height:34px;border-radius:11px;background:#fff;border:1px solid var(--border);color:var(--emerald);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);}
+.avatar-edit:hover{background:var(--light-green)}
+.profile-head-info h2{font-size:22px;font-weight:800;letter-spacing:-.7px}
+.profile-head-info .row{margin-top:8px;flex-wrap:wrap}
+.profile-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.profile-meta span{display:inline-flex;align-items:center;gap:6px}
+.profile-meta .ic{width:14px;height:14px;color:var(--disabled)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:15px;box-shadow:var(--shadow-xs);}
+.stat-card .sc-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--light-green);color:var(--green-800);margin-bottom:10px;}
+.stat-card .sc-ico--gold{background:var(--gold-soft);color:#8a6a00}
+.stat-card b{display:block;font-size:22px;font-weight:800;letter-spacing:-.7px;line-height:1.1}
+.stat-card span{font-size:11.5px;color:var(--muted);font-weight:600}
+
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ach{border:1px solid var(--border);border-radius:16px;padding:16px 14px;text-align:center;background:#FCFDFC;transition:all .22s var(--ease);position:relative;overflow:hidden;}
+.ach:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.ach-medal{width:54px;height:54px;border-radius:50%;margin:0 auto 11px;display:flex;align-items:center;justify-content:center;background:#EFF3F1;color:var(--disabled);}
+.ach--unlocked{border-color:#EFE0AE;background:linear-gradient(180deg,#FFFDF4,#fff)}
+.ach--unlocked .ach-medal{background:linear-gradient(150deg,#F2DE9A,var(--gold));color:#5c4600;box-shadow:0 8px 20px -8px rgba(212,175,55,.85);}
+.ach h5{font-size:12.8px;font-weight:800;letter-spacing:-.2px;line-height:1.3}
+.ach p{font-size:10.8px;color:var(--muted);margin-top:4px;line-height:1.4}
+.ach .ach-state{font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-top:9px;color:var(--disabled);}
+.ach--unlocked .ach-state{color:#8a6a00}
+
+.settings-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.form-grid{display:grid;grid-template-columns:1fr;gap:0 14px}
+
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+.char-count{font-size:11.5px;color:var(--disabled);text-align:right;margin-top:6px;font-weight:600}
+.char-count.is-warn{color:var(--warn)}
+.char-count.is-over{color:var(--danger)}
+.file-drop{border:1.5px dashed #CDEBD8;border-radius:14px;padding:16px;background:var(--xlight-green);text-align:center;transition:all .2s var(--ease);cursor:pointer;display:block;}
+.file-drop:hover{border-color:var(--green);background:#E9FBEF}
+.file-drop .ic{color:var(--green);margin-bottom:6px}
+.file-drop b{display:block;font-size:13px;font-weight:700;color:var(--green-800)}
+.file-drop small{font-size:11.5px;color:var(--muted)}
+.file-preview{display:flex;align-items:center;gap:10px;margin-top:10px;background:#fff;border:1px solid var(--border);border-radius:11px;padding:9px 12px;font-size:12.5px;font-weight:600;}
+.file-preview .ic{color:var(--green)}
+.file-preview button{margin-left:auto;color:var(--disabled);display:flex}
+.file-preview button:hover{color:var(--danger)}
+
+.help-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed var(--border)}
+.help-item:last-child{border-bottom:0;padding-bottom:0}
+.help-item .hi-ico{width:36px;height:36px;border-radius:11px;background:var(--light-green);color:var(--green-800);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.help-item h5{font-size:13px;font-weight:700;margin-bottom:2px}
+.help-item p{font-size:12.3px;color:var(--muted);line-height:1.55}
+
+.alert{display:flex;gap:11px;padding:13px 15px;border-radius:13px;font-size:12.8px;line-height:1.6;align-items:flex-start;}
+.alert--info{background:var(--info-soft);color:#1E40AF;border:1px solid #DBEAFE}
+.alert--success{background:var(--xlight-green);color:var(--green-800);border:1px solid #C7F0D6}
+.alert--warn{background:var(--warn-soft);color:var(--warn);border:1px solid #FDE68A}
+.alert--error{background:var(--danger-soft);color:#B91C1C;border:1px solid #FECACA}
+.alert .ic{margin-top:1px;flex:0 0 auto}
+
+.spinner{width:17px;height:17px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.notif-panel{position:fixed;inset:auto 12px 12px 12px;z-index:70;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;max-height:min(74vh,560px);animation:panelIn .24s var(--ease) both;overflow:hidden;}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.notif-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 17px;border-bottom:1px solid var(--border);flex:0 0 auto;}
+.notif-head h3{font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+.notif-list{overflow-y:auto;flex:1;padding:6px}
+.notif-item{display:flex;gap:11px;padding:12px;border-radius:12px;width:100%;text-align:left;transition:background .16s;position:relative;}
+.notif-item:hover{background:#F7FAF8}
+.notif-item.is-unread{background:var(--xlight-green)}
+.notif-item.is-unread:hover{background:#E9FBEF}
+.notif-ico{width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:var(--light-green);color:var(--green-800);}
+.notif-ico--warn{background:var(--warn-soft);color:var(--warn)}
+.notif-ico--danger{background:var(--danger-soft);color:var(--danger)}
+.notif-ico--gold{background:var(--gold-soft);color:#8a6a00}
+.notif-ico--info{background:var(--info-soft);color:var(--info)}
+.notif-item h4{font-size:12.8px;font-weight:700;line-height:1.35;margin-bottom:2px}
+.notif-item p{font-size:11.8px;color:var(--muted);line-height:1.5}
+.notif-item time{font-size:10.5px;color:var(--disabled);font-weight:700;margin-top:4px;display:block}
+.notif-unread-dot{width:7px;height:7px;border-radius:50%;background:var(--green);position:absolute;right:12px;top:16px;flex:0 0 auto;}
+.notif-empty{text-align:center;padding:36px 18px;color:var(--muted);font-size:13px}
+.notif-backdrop{position:fixed;inset:0;z-index:60;background:rgba(23,37,28,.16);backdrop-filter:blur(1px)}
+
+.modal-root{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.modal-backdrop{position:absolute;inset:0;background:rgba(15,32,22,.45);backdrop-filter:blur(3px);animation:fadeIn .22s var(--ease) both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{position:relative;z-index:1;width:100%;max-width:640px;max-height:92vh;max-height:92dvh;background:var(--white);border-radius:24px 24px 0 0;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:modalUp .3s var(--ease) both;}
+@keyframes modalUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.modal-body{overflow-y:auto;padding:24px 20px 26px;overscroll-behavior:contain}
+.modal-close{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);background:rgba(255,255,255,.9);border:1px solid var(--border);}
+.modal-close:hover{background:var(--xlight-green);color:var(--emerald)}
+.modal h2{font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.3;padding-right:36px}
+.modal .modal-sub{font-size:12.5px;color:var(--muted);margin-top:5px}
+.modal-section{margin-top:20px}
+.modal-section h4{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--green);margin-bottom:9px;}
+.modal-section p{font-size:13.3px;color:#3F4C45;line-height:1.68}
+.modal-section ul{display:flex;flex-direction:column;gap:7px}
+.modal-section ul li{display:flex;gap:9px;font-size:13.3px;color:#3F4C45;line-height:1.6;align-items:flex-start}
+.modal-section ul li .ic{color:var(--green);margin-top:2px;flex:0 0 auto}
+.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.info-box{background:#F7FAF8;border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.info-box span{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--disabled);display:block;margin-bottom:3px}
+.info-box b{font-size:13px;font-weight:700}
+
+.toast-stack{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:120;display:flex;flex-direction:column;gap:9px;width:calc(100% - 28px);max-width:400px;pointer-events:none;}
+.toast{display:flex;align-items:flex-start;gap:10px;background:#14251B;color:#fff;padding:12px 15px;border-radius:14px;font-size:13px;font-weight:600;line-height:1.45;box-shadow:0 18px 40px -16px rgba(0,0,0,.55);animation:toastIn .3s var(--ease) both;pointer-events:auto;}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.toast.is-out{animation:toastOut .25s var(--ease) forwards}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px) scale(.97)}}
+.toast .ic{flex:0 0 auto;margin-top:1px}
+.toast--success{background:#14532D}
+.toast--success .ic{color:#86EFAC}
+.toast--error{background:#7F1D1D}
+.toast--error .ic{color:#FCA5A5}
+.toast--info .ic{color:#93C5FD}
+
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:stretch;background:rgba(255,255,255,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px rgba(23,37,28,.35);}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--disabled);font-size:9.8px;font-weight:700;letter-spacing:.2px;transition:color .18s,background .18s;position:relative;}
+.bn-item .ic{width:21px;height:21px}
+.bn-item.is-active{color:var(--green-800);background:var(--xlight-green)}
+.bn-item.is-active::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:20px;height:3px;border-radius:0 0 3px 3px;background:var(--green);}
+
+@media (min-width:520px){
+  .content{padding:20px 22px 106px}
+  .session-grid{grid-template-columns:repeat(2,1fr)}
+  .assign-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+  .modal{align-items:center;border-radius:24px;margin:auto}
+  .modal-root{align-items:center;padding:20px}
+  .form-grid{grid-template-columns:1fr 1fr}
+}
+@media (min-width:768px){
+  .content{padding:24px 28px 110px}
+  .hero-card{padding:32px}
+  .hero-ring{display:block}
+  .dash-cols{grid-template-columns:1.15fr .85fr}
+  .grid-2{grid-template-columns:1.3fr .7fr}
+  .node{width:74px;height:74px}
+  .node .ic{width:31px;height:31px}
+  .node-wrap{width:118px}
+  .node-label{font-size:12.2px;max-width:118px}
+  .settings-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+  .notif-panel{inset:auto 20px auto auto;top:74px;width:390px;max-height:70vh}
+  .toast-stack{bottom:24px}
+}
+@media (min-width:1024px){
+  .sidebar{display:flex}
+  .bottom-nav{display:none}
+  .content{padding:26px 34px 54px}
+  .topbar{padding:16px 34px}
+  .page-title{font-size:21px}
+  .session-grid{grid-template-columns:repeat(3,1fr)}
+  .assign-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+  .login-screen{grid-template-columns:1.05fr .95fr}
+  .login-visual{display:flex}
+  .login-form-wrap{padding:40px}
+  .tb-brand{display:none}
+  .toast-stack{bottom:24px}
+}
+@media (min-width:1280px){
+  .assign-grid{grid-template-columns:repeat(3,1fr)}
+  .stats-grid{grid-template-columns:repeat(6,1fr)}
+  .stat-card{padding:17px 15px}
+}
+@media (min-width:1440px){
+  .content{padding:30px 44px 60px}
+  .topbar{padding:18px 44px}
+}
+@media (max-width:519px){
+  .info-grid{grid-template-columns:1fr}
+  .stat-mini-grid{grid-template-columns:1fr 1fr}
+  .stage-nav{width:100%;justify-content:space-between;bottom:74px}
+  .stage-nav button{flex:1;padding:9px 6px;font-size:11.5px;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14532D"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.6V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.6"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 3.5 3 6v14.5l6-2.5 6 2.5 6-2.5V3.5l-6 2.5z"/><path d="M9 3.5V18"/><path d="M15 6v14.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 14.5a2 2 0 0 1-2 2H8l-5 4v-15a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.5 8.5-2.5 8.5h17S18 15 18 8.5"/><path d="M13.7 20.5a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.2 17.3 4 12.1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12S18 18.5 12 18.5 2.5 12 2.5 12"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.6 6.1A9.9 9.9 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.9"/><path d="M6.2 6.3A17 17 0 0 0 2.5 12S6 18 12 18a9.7 9.7 0 0 0 4.1-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3.5 10h17"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.4 2"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.2v.1"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.7 2.7L16 9.6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8v.1"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3.5"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21 11.5 12.5 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.9-7.8"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.2-1.3 6.6 4.8-2.6 4.8 2.6-1.3-6.6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 7h17"/><path d="M3.5 12h17"/><path d="M3.5 17h17"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-panel-left" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9z"/><path d="M18.5 15.5 19.3 18l2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="13" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M2.5 12.5h19"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V5"/><path d="M15 2.5V5"/><path d="M9 19v2.5"/><path d="M15 19v2.5"/><path d="M2.5 9H5"/><path d="M2.5 15H5"/><path d="M19 9h2.5"/><path d="M19 15h2.5"/></symbol>
+  <symbol id="i-trending" viewBox="0 0 24 24"><path d="m3 16 6-6 4 4 8-8"/><path d="M15 6h6v6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.5h6a3 3 0 0 1 3 3V21a2.4 2.4 0 0 0-2.4-2.4H3z"/><path d="M21 4.5h-6a3 3 0 0 0-3 3V21a2.4 2.4 0 0 1 2.4-2.4H21z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2"/><path d="M6 7l1 13a1.5 1.5 0 0 0 1.5 1.4h7A1.5 1.5 0 0 0 17 20l1-13"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 3 11 13.5"/><path d="M21.5 3 15 21l-4-7.5L3.5 9.5z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.7A5.2 5.2 0 0 0 18.8 4a4.9 4.9 0 0 0-.1-3.7s-1.1-.3-3.7 1.4a12.6 12.6 0 0 0-6.6 0C5.8-.1 4.7.2 4.7.2A4.9 4.9 0 0 0 4.6 3.9 5.2 5.2 0 0 0 3.2 7.6c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.6V21"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></symbol>
+</svg>
+
+<div id="login-screen" class="login-screen">
+  <section class="login-visual" aria-hidden="false">
+    <div class="lv-orb lv-orb--1"></div>
+    <div class="lv-orb lv-orb--2"></div>
+    <div class="login-visual-inner">
+      <div class="brand brand--light">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="url(#logoGrad)"/>
+          <path d="M20 31c0-6.6 3.2-11.6 9.4-13.6C28.5 25 25 29.4 20 31z" fill="#fff" opacity=".95"/>
+          <path d="M20 31c0-6.6-3.2-11.6-9.4-13.6C11.5 25 15 29.4 20 31z" fill="#fff" opacity=".55"/>
+          <path d="M20 31V15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="12.5" r="2.6" fill="#D4AF37"/>
+        </svg>
+        <span class="brand-text"><b>Zaytuna</b><small>Academy</small></span>
+      </div>
+      <h1 class="lv-title">Learn.<br/>Build. Grow.</h1>
+      <p class="lv-sub">A cohort-based academy where ambitious learners master programming, build real projects with AI, and turn their skills into careers.</p>
+      <ul class="lv-points">
+        <li><svg class="ic"><use href="#i-code"/></svg> Programming foundations — from zero to confident</li>
+        <li><svg class="ic"><use href="#i-sparkles"/></svg> AI tools &amp; real-world project development</li>
+        <li><svg class="ic"><use href="#i-briefcase"/></svg> Portfolio, freelancing and employment readiness</li>
+      </ul>
+      <div class="lv-stats">
+        <div><strong>3</strong><span>Stages</span></div>
+        <div><strong>26</strong><span>Lessons</span></div>
+        <div><strong>01</strong><span>Cohort</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="login-form-wrap">
+    <form class="login-card" id="login-form" novalidate>
+      <div class="brand only-mobile" style="margin-bottom:22px;padding:0">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="url(#logoGrad)"/>
+          <path d="M20 31c0-6.6 3.2-11.6 9.4-13.6C28.5 25 25 29.4 20 31z" fill="#fff" opacity=".95"/>
+          <path d="M20 31c0-6.6-3.2-11.6-9.4-13.6C11.5 25 15 29.4 20 31z" fill="#fff" opacity=".55"/>
+          <path d="M20 31V15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="12.5" r="2.6" fill="#D4AF37"/>
+        </svg>
+        <span class="brand-text"><b>Zaytuna</b><small>Academy</small></span>
+      </div>
+      <h2>Welcome back</h2>
+      <p class="muted small">Sign in to continue your learning journey.</p>
+      <div class="demo-notice" role="note">
+        <svg class="ic ic--sm" aria-hidden="true"><use href="#i-info"/></svg>
+        <div><b>Real authentication.</b> Sign in with the email and password you created in your Supabase project.</div>
+      </div>
+      <div class="field" id="f-email">
+        <label for="email">Email address</label>
+        <div class="input-wrap">
+          <svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>
+          <input class="input" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" aria-describedby="e-email" />
+        </div>
+        <div class="field-error" id="e-email" role="alert">
+          <svg class="ic ic--sm" aria-hidden="true"><use href="#i-alert"/></svg><span>Please enter a valid email address.</span>
+        </div>
+      </div>
+      <div class="field" id="f-password">
+        <label for="password">Password</label>
+        <div class="input-wrap has-toggle">
+          <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
+          <input class="input" type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••" aria-describedby="e-password" />
+          <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Show password" aria-pressed="false">
+            <svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>
+          </button>
+        </div>
+        <div class="field-error" id="e-password" role="alert">
+          <svg class="ic ic--sm" aria-hidden="true"><use href="#i-alert"/></svg><span>Password must be at least 6 characters.</span>
+        </div>
+      </div>
+      <div class="login-row">
+        <label class="checkbox"><input type="checkbox" id="remember" checked /><span>Remember me</span></label>
+        <button type="button" class="link" id="forgot-link">Forgot password?</button>
+      </div>
+      <div id="login-alert" class="alert alert--error" style="margin-bottom:16px" hidden>
+        <svg class="ic ic--sm" aria-hidden="true"><use href="#i-alert"/></svg>
+        <span>Sign in failed.</span>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block" id="login-btn">
+        Sign in
+        <svg class="ic ic--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </button>
+      <p class="login-foot">Zaytuna Academy<br/>Sign in with your academy account.</p>
+    </form>
+  </section>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="sb-head">
+      <button class="brand" data-nav="dashboard" style="padding:4px 8px 0">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="url(#logoGrad)"/>
+          <path d="M20 31c0-6.6 3.2-11.6 9.4-13.6C28.5 25 25 29.4 20 31z" fill="#fff" opacity=".95"/>
+          <path d="M20 31c0-6.6-3.2-11.6-9.4-13.6C11.5 25 15 29.4 20 31z" fill="#fff" opacity=".55"/>
+          <path d="M20 31V15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="12.5" r="2.6" fill="#D4AF37"/>
+        </svg>
+        <span class="brand-text"><b>Zaytuna</b><small>Academy</small></span>
+      </button>
+    </div>
+    <nav class="sb-nav">
+      <button class="nav-item" data-nav="dashboard"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Dashboard</span></button>
+      <button class="nav-item" data-nav="roadmap"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>Learning Roadmap</span></button>
+      <button class="nav-item" data-nav="assignments"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>Assignments</span></button>
+      <button class="nav-item" data-nav="feedback"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg><span>Feedback</span></button>
+      <button class="nav-item" data-nav="profile"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>Profile</span></button>
+    </nav>
+    <div class="sb-foot">
+      <button class="nav-item" id="logout-btn"><svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg><span>Log out</span></button>
+      <button class="sb-collapse" id="collapse-btn" aria-label="Collapse sidebar">
+        <svg class="ic ic--sm" aria-hidden="true"><use href="#i-panel-left"/></svg><span>Collapse</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="row" style="min-width:0">
+        <div class="tb-brand">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="url(#logoGrad)"/>
+            <path d="M20 31c0-6.6 3.2-11.6 9.4-13.6C28.5 25 25 29.4 20 31z" fill="#fff" opacity=".95"/>
+            <path d="M20 31c0-6.6-3.2-11.6-9.4-13.6C11.5 25 15 29.4 20 31z" fill="#fff" opacity=".55"/>
+            <path d="M20 31V15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="20" cy="12.5" r="2.6" fill="#D4AF37"/>
+          </svg>
+        </div>
+        <div style="min-width:0">
+          <h1 class="page-title" id="page-title">Dashboard</h1>
+          <p class="page-sub" id="page-sub">Your learning at a glance</p>
+        </div>
+      </div>
+      <div class="tb-right">
+        <button class="icon-btn" id="bell-btn" aria-label="Notifications" aria-haspopup="dialog" aria-expanded="false">
+          <svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>
+          <span class="notif-badge" id="notif-badge" hidden>0</span>
+        </button>
+        <button class="avatar-btn" data-nav="profile" id="top-avatar" aria-label="Open profile">A</button>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <section class="view" id="view-dashboard" aria-labelledby="dash-heading">
+        <h2 class="sr-only" id="dash-heading">Dashboard</h2>
+        <div class="hero-card">
+          <div class="hero-left">
+            <span class="chip chip--ghost" id="hero-cohort">Zaytuna Cohort</span>
+            <h2 id="hero-greeting">Welcome back!</h2>
+            <p class="hero-msg" id="hero-msg">Your journey is moving forward. Keep building your future.</p>
+            <div class="hero-meta">
+              <span class="chip chip--ghost" id="hero-stage">Stage 01</span>
+              <span class="chip chip--ghost" id="hero-lessons">0 of 0 lessons complete</span>
+            </div>
+          </div>
+          <div class="hero-ring">
+            <svg class="ring" viewBox="0 0 132 132" aria-hidden="true">
+              <circle class="ring-bg" cx="66" cy="66" r="55"/>
+              <circle class="ring-fg" id="hero-ring-fg" cx="66" cy="66" r="55"/>
+            </svg>
+            <div class="ring-label"><b id="hero-ring-pct">0%</b><small>Progress</small></div>
+          </div>
+        </div>
+        <div class="section-head">
+          <div><h3>Upcoming sessions</h3><p>Live classes for your cohort — join on time.</p></div>
+          <button class="btn btn--outline btn--sm" data-nav="roadmap"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-map"/></svg> View roadmap</button>
+        </div>
+        <div class="session-grid" id="sessions-grid"></div>
+        <div class="dash-cols">
+          <div class="card">
+            <div class="card-head"><h3>Progress overview</h3><span class="chip chip--muted" id="stage-chip">Stage 01</span></div>
+            <div id="progress-overview"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Announcements</h3><span class="chip chip--muted">Cohort</span></div>
+            <div id="announcements"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-roadmap" aria-labelledby="roadmap-heading" hidden>
+        <h2 class="sr-only" id="roadmap-heading">Learning Roadmap</h2>
+        <div class="card roadmap-intro">
+          <div>
+            <h3 style="font-size:16px;font-weight:800;letter-spacing:-.4px">Your learning journey</h3>
+            <p class="muted small" style="margin-top:4px;max-width:520px">Three stages. Complete each lesson to unlock the next step on the path.</p>
+            <div class="legend">
+              <span><i class="lg-done"></i> Completed</span>
+              <span><i class="lg-open"></i> Available</span>
+              <span><i class="lg-lock"></i> Locked</span>
+            </div>
+          </div>
+          <div class="row" style="gap:14px">
+            <div class="center"><b id="rm-done" style="font-size:22px;font-weight:800;letter-spacing:-.6px;display:block">0</b><span class="tiny muted strong">COMPLETED</span></div>
+            <div class="center"><b id="rm-left" style="font-size:22px;font-weight:800;letter-spacing:-.6px;display:block">0</b><span class="tiny muted strong">REMAINING</span></div>
+            <div class="center"><b id="rm-pct" style="font-size:22px;font-weight:800;letter-spacing:-.6px;display:block;color:var(--green)">0%</b><span class="tiny muted strong">OVERALL</span></div>
+          </div>
+        </div>
+        <div id="roadmap-stages"></div>
+        <nav class="stage-nav" id="stage-nav" aria-label="Jump to stage"></nav>
+      </section>
+
+      <section class="view" id="view-assignments" aria-labelledby="assign-heading" hidden>
+        <h2 class="sr-only" id="assign-heading">Assignments and Homework</h2>
+        <div class="tabs" id="assignment-tabs" role="tablist" aria-label="Filter assignments"></div>
+        <div class="assign-grid" id="assignments-grid"></div>
+      </section>
+
+      <section class="view" id="view-profile" aria-labelledby="profile-heading" hidden>
+        <h2 class="sr-only" id="profile-heading">Student Profile</h2>
+        <div class="card profile-head">
+          <div class="avatar-xl" id="profile-avatar-wrap">
+            <span id="profile-initials">AA</span>
+            <button class="avatar-edit" id="avatar-btn" aria-label="Change profile picture">
+              <svg class="ic ic--sm" aria-hidden="true"><use href="#i-upload"/></svg>
+            </button>
+            <input type="file" id="avatar-input" accept="image/*" class="sr-only" />
+          </div>
+          <div class="profile-head-info grow" style="min-width:200px">
+            <h2 id="profile-name">Student</h2>
+            <div class="row wrap">
+              <span class="chip" id="profile-cohort">Cohort</span>
+              <span class="chip chip--gold" id="profile-stage">Stage 01</span>
+            </div>
+            <div class="profile-meta">
+              <span><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span id="profile-email"></span></span>
+              <span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Enrolled <span id="profile-enrolled">—</span></span>
+              <span><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span id="profile-age">—</span> years old</span>
+            </div>
+          </div>
+          <button class="btn btn--outline" id="profile-logout">
+            <svg class="ic ic--sm" aria-hidden="true"><use href="#i-logout"/></svg> Log out
+          </button>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-head"><h3>Achievements</h3><span class="chip chip--gold" id="ach-count">0 / 0 unlocked</span></div>
+          <div class="ach-grid" id="achievements"></div>
+        </div>
+        <div class="settings-grid" style="margin-top:16px">
+          <div class="card">
+            <div class="card-head"><h3>Profile settings</h3></div>
+            <form id="profile-form" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="pf-first">First name</label><input class="input" id="pf-first" type="text" autocomplete="given-name" /></div>
+                <div class="field"><label for="pf-last">Last name</label><input class="input" id="pf-last" type="text" autocomplete="family-name" /></div>
+                <div class="field"><label for="pf-email">Email</label><input class="input" id="pf-email" type="email" autocomplete="email" disabled /></div>
+                <div class="field"><label for="pf-age">Age</label><input class="input" id="pf-age" type="number" min="10" max="99" /></div>
+              </div>
+              <div class="alert alert--info" style="margin-bottom:14px">
+                <svg class="ic ic--sm" aria-hidden="true"><use href="#i-info"/></svg>
+                <span>Changes sync to your Supabase profile. Email is managed by the academy.</span>
+              </div>
+              <button type="submit" class="btn btn--primary"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-check"/></svg> Save changes</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Security</h3></div>
+            <form id="password-form" novalidate>
+              <div class="field"><label for="pw-current">Current password</label><input class="input" id="pw-current" type="password" placeholder="••••••••" /></div>
+              <div class="field"><label for="pw-new">New password</label><input class="input" id="pw-new" type="password" placeholder="At least 6 characters" /></div>
+              <div class="field"><label for="pw-confirm">Confirm new password</label><input class="input" id="pw-confirm" type="password" placeholder="Repeat new password" /></div>
+              <div class="alert alert--info" style="margin-bottom:14px">
+                <svg class="ic ic--sm" aria-hidden="true"><use href="#i-info"/></svg>
+                <span>Password change uses Supabase Auth. You may need to re-authenticate after.</span>
+              </div>
+              <button type="submit" class="btn btn--outline"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-lock"/></svg> Update password</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-feedback" aria-labelledby="feedback-heading" hidden>
+        <h2 class="sr-only" id="feedback-heading">Feedback and Support</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Send us a message</h3><span class="chip chip--muted">Avg. reply: 24h</span></div>
+            <form id="feedback-form" novalidate>
+              <div class="field" id="fb-subject-field">
+                <label for="fb-subject">Subject</label>
+                <input class="input" id="fb-subject" type="text" placeholder="Brief summary of your question" maxlength="90" />
+                <div class="field-error"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-alert"/></svg><span>Please enter a subject (at least 4 characters).</span></div>
+              </div>
+              <div class="field" id="fb-category-field">
+                <label for="fb-category">Category</label>
+                <select class="input" id="fb-category">
+                  <option value="">Select a category…</option>
+                  <option>Technical Issue</option>
+                  <option>Account Problem</option>
+                  <option>Assignment Problem</option>
+                  <option>Lesson Problem</option>
+                  <option>General Question</option>
+                  <option>Other</option>
+                </select>
+                <div class="field-error"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-alert"/></svg><span>Please choose a category.</span></div>
+              </div>
+              <div class="field" id="fb-message-field">
+                <label for="fb-message">Message</label>
+                <textarea class="input" id="fb-message" maxlength="800" placeholder="Describe your issue or question in detail…"></textarea>
+                <div class="char-count" id="fb-count">0 / 800</div>
+                <div class="field-error"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-alert"/></svg><span>Please write at least 20 characters.</span></div>
+              </div>
+              <div id="fb-alert" style="margin-bottom:14px" hidden></div>
+              <button type="submit" class="btn btn--primary btn--block" id="fb-submit">
+                <svg class="ic ic--sm" aria-hidden="true"><use href="#i-send"/></svg> Submit message
+              </button>
+              <p class="small muted" style="margin-top:12px;text-align:center;line-height:1.6">Your message is saved to your Supabase feedback table. Email notification will be added in a later phase.</p>
+            </form>
+          </div>
+          <aside class="card" style="height:fit-content">
+            <div class="card-head"><h3>Quick help</h3></div>
+            <div class="help-item">
+              <div class="hi-ico"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-video"/></svg></div>
+              <div><h5>Session links not working?</h5><p>Join links open the meeting URL from the database. Make sure pop-ups are allowed.</p></div>
+            </div>
+            <div class="help-item">
+              <div class="hi-ico"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-file"/></svg></div>
+              <div><h5>Assignment submissions</h5><p>Submissions are saved to your student account in Supabase.</p></div>
+            </div>
+            <div class="help-item">
+              <div class="hi-ico"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-lock"/></svg></div>
+              <div><h5>Locked lessons</h5><p>Lessons unlock sequentially — enforced by the database, not the browser.</p></div>
+            </div>
+            <div class="help-item">
+              <div class="hi-ico"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-clock"/></svg></div>
+              <div><h5>Response time</h5><p>Support reviews feedback during business hours.</p></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation">
+    <button class="bn-item" data-nav="dashboard"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></button>
+    <button class="bn-item" data-nav="roadmap"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>Roadmap</span></button>
+    <button class="bn-item" data-nav="assignments"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>Tasks</span></button>
+    <button class="bn-item" data-nav="feedback"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg><span>Support</span></button>
+    <button class="bn-item" data-nav="profile"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>Profile</span></button>
+  </nav>
+</div>
+
+<div class="modal-root" id="modal-root" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal">
+    <button class="modal-close" data-close-modal aria-label="Close dialog">
+      <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toast-stack" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+'use strict';
+
+/* ============================================================================
+   SUPABASE CONFIG
+   ========================================================================== */
+const SUPABASE_URL = 'https://rksbgvdsiyfjuaswmxwc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_KPU0W_aYMTBR7KiwLJog1w_cTclibaB';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ============================================================================
+   DATA (populated from Supabase on sign-in)
+   ========================================================================== */
+let COHORT = { id: null, name: '', start: '', schedule: '' };
+let STUDENT = { id: '', firstName: '', lastName: '', email: '', age: null, enrolled: '', attendance: 0, projects: 0 };
+let STAGES = [];
+let ALL_LESSONS = [];
+let SESSIONS = [];
+let ANNOUNCEMENTS = [];
+let ASSIGNMENTS = [];
+let NOTIFICATIONS = [];
+let ACHIEVEMENTS = [];
+
+/* ============================================================================
+   STATE
+   ========================================================================== */
+const STORAGE_KEY = 'zaytuna.state.v2';
+
+function defaultState() {
+  return {
+    authed: false,
+    completed: [],
+    submissions: {},
+    readNotifs: [],
+    sidebarCollapsed: false,
+    profile: { firstName: '', lastName: '', email: '', age: null, avatar: null }
+  };
+}
+
+let state = defaultState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(defaultState(), parsed);
+      state.profile = Object.assign(defaultState().profile, parsed.profile || {});
+    }
+  } catch (err) { state = defaultState(); }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+}
+
+/* ============================================================================
+   UTILITIES
+   ========================================================================== */
+const $  = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+
+function esc(str) {
+  return String(str == null ? '' : str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function icon(name, cls) { return '<svg class="ic ' + (cls || '') + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
+function initials(first, last) { return ((first || '?')[0] + (last || '')[0]).toUpperCase(); }
+function fmtTime(ts) { return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+function fmtDate(ts) { return new Date(ts).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
+function fmtDateLong(ts) { return new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+function humanDur(ms) {
+  const total = Math.max(0, Math.round(ms / 1000));
+  const d = Math.floor(total / 86400);
+  const h = Math.floor((total % 86400) / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  if (d > 0) return d + 'd ' + h + 'h';
+  if (h > 0) return h + 'h ' + m + 'm';
+  if (m > 0) return m + 'm ' + s + 's';
+  return s + 's';
+}
+function relativeTime(iso) {
+  if (!iso) return '';
+  const diff = Date.now() - new Date(iso).getTime();
+  const min = Math.round(diff / 60000);
+  if (min < 1) return 'Just now';
+  if (min < 60) return min + 'm ago';
+  const h = Math.round(min / 60);
+  if (h < 24) return h + 'h ago';
+  const d = Math.round(h / 24);
+  if (d < 30) return d + 'd ago';
+  return fmtDate(iso);
+}
+function debounce(fn, wait) {
+  let t;
+  return function () {
+    const args = arguments, ctx = this;
+    clearTimeout(t);
+    t = setTimeout(() => fn.apply(ctx, args), wait);
+  };
+}
+const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+const isUrl   = v => /^https?:\/\/[^\s.]+\.[^\s]{2,}$/i.test(v.trim());
+
+function lessonStateMap() {
+  const done = new Set(state.completed);
+  const nextAvailable = ALL_LESSONS.find(l => !done.has(l.id));
+  const map = {};
+  ALL_LESSONS.forEach(l => {
+    if (done.has(l.id)) map[l.id] = 'completed';
+    else if (nextAvailable && l.id === nextAvailable.id) map[l.id] = 'available';
+    else map[l.id] = 'locked';
+  });
+  return map;
+}
+
+function currentStage() {
+  const map = lessonStateMap();
+  for (let i = 0; i < STAGES.length; i++) {
+    if (STAGES[i].lessons.some(l => map[l.id] !== 'completed')) return { stage: STAGES[i], index: i };
+  }
+  return { stage: STAGES[STAGES.length - 1], index: STAGES.length - 1 };
+}
+
+function overallProgress() {
+  return ALL_LESSONS.length ? Math.round((state.completed.length / ALL_LESSONS.length) * 100) : 0;
+}
+function stageProgress(stage) {
+  const done = stage.lessons.filter(l => state.completed.indexOf(l.id) !== -1).length;
+  const total = stage.lessons.length;
+  return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+function assignmentStatus(a) { return a.status; }
+function assignmentDue(a) { return RUNTIME.dueTimes[a.id]; }
+
+const RUNTIME = {
+  view: 'dashboard',
+  sessionTimes: {},
+  dueTimes: {},
+  lastFocus: null,
+  sessionsPainted: false
+};
+
+function initRuntimeTimes() {
+  const now = Date.now();
+  RUNTIME.sessionTimes = {};
+  SESSIONS.forEach(s => {
+    if (s.start_time && s.end_time) {
+      RUNTIME.sessionTimes[s.id] = { start: new Date(s.start_time).getTime(), end: new Date(s.end_time).getTime() };
+    } else {
+      const start = now + (s.offset || 0) * 60000;
+      RUNTIME.sessionTimes[s.id] = { start, end: start + (s.duration || 90) * 60000 };
+    }
+  });
+  RUNTIME.dueTimes = {};
+  ASSIGNMENTS.forEach(a => {
+    if (a.due_date) RUNTIME.dueTimes[a.id] = new Date(a.due_date).getTime();
+    else RUNTIME.dueTimes[a.id] = now + (a.dueOffsetDays || 0) * 86400000;
+  });
+}
+
+function sessionStatus(s) {
+  if (s.cancelled) return 'cancelled';
+  const t = RUNTIME.sessionTimes[s.id];
+  if (!t) return 'upcoming';
+  const now = Date.now();
+  if (now < t.start) return 'upcoming';
+  if (now < t.end) return 'live';
+  return 'completed';
+}
+
+/* ============================================================================
+   SUPABASE DATA LOADER
+   ========================================================================== */
+function achievementIconFor(code) {
+  return {
+    first_lesson: 'play',
+    first_assignment: 'upload',
+    stage_1_complete: 'award',
+    stage_2_complete: 'cpu',
+    career_ready: 'briefcase'
+  }[code] || 'award';
+}
+
+function achievementTestFor(code) {
+  switch (code) {
+    case 'first_lesson': return s => s.completed.length >= 1;
+    case 'first_assignment': return s => Object.keys(s.submissions).length >= 1;
+    case 'stage_1_complete': return s => STAGES[0] && STAGES[0].lessons.length > 0 && STAGES[0].lessons.every(l => s.completed.indexOf(l.id) !== -1);
+    case 'stage_2_complete': return s => STAGES[1] && STAGES[1].lessons.length > 0 && STAGES[1].lessons.every(l => s.completed.indexOf(l.id) !== -1);
+    case 'career_ready':     return s => STAGES[2] && STAGES[2].lessons.length > 0 && STAGES[2].lessons.every(l => s.completed.indexOf(l.id) !== -1);
+    default: return () => false;
+  }
+}
+
+function notifyIconFor(type) {
+  return {
+    session: 'video', assignment: 'file', schedule: 'calendar',
+    deadline: 'clock', grade: 'check-circle', announcement: 'bell'
+  }[type] || 'bell';
+}
+
+async function fetchLiveData() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return false;
+
+  const [profileRes, stagesRes, lessonsRes, achRes, progRes, subsRes] = await Promise.all([
+    sb.from('profiles').select('*').eq('id', user.id).single(),
+    sb.from('learning_stages').select('*').order('stage_order'),
+    sb.from('lessons').select('*').order('lesson_order'),
+    sb.from('achievements').select('*'),
+    sb.from('lesson_progress').select('lesson_id, completion_status').eq('student_id', user.id),
+    sb.from('submissions').select('*').eq('student_id', user.id)
+  ]);
+
+  const profile = profileRes.data;
+  if (!profile) return false;
+
+  const name = profile.full_name || 'Student';
+  const nameParts = name.trim().split(/\s+/);
+  STUDENT = {
+    id: profile.student_code || profile.id.slice(0, 8),
+    firstName: nameParts[0] || 'Student',
+    lastName: nameParts.slice(1).join(' ') || '',
+    email: profile.email,
+    age: profile.date_of_birth ? Math.floor((Date.now() - new Date(profile.date_of_birth)) / 31557600000) : null,
+    enrolled: profile.enrollment_date || '',
+    attendance: 0,
+    projects: 0
+  };
+
+  COHORT = { id: null, name: 'No cohort', start: '', schedule: '' };
+
+  let cohortId = profile.cohort_id;
+  let sessions = [];
+  let assignments = [];
+  let notifs = [];
+
+  if (cohortId) {
+    const [cohortRes, sessRes, asgRes, notifRes] = await Promise.all([
+      sb.from('cohorts').select('*').eq('id', cohortId).single(),
+      sb.from('sessions').select('*').eq('cohort_id', cohortId).order('start_time'),
+      sb.from('assignments').select('*').eq('cohort_id', cohortId).order('due_date'),
+      sb.from('notifications').select('*')
+        .or(`recipient_id.eq.${user.id},cohort_id.eq.${cohortId}`)
+        .order('created_at', { ascending: false })
+        .limit(50)
+    ]);
+    if (cohortRes.data) COHORT = { id: cohortRes.data.id, name: cohortRes.data.name, start: cohortRes.data.start_date || '', schedule: '' };
+    sessions = sessRes.data || [];
+    assignments = asgRes.data || [];
+    notifs = notifRes.data || [];
+  }
+
+  STAGES = (stagesRes.data || []).map(s => ({
+    id: s.id,
+    num: String(s.stage_order).padStart(2, '0'),
+    title: s.title,
+    desc: s.description || '',
+    lessons: (lessonsRes.data || [])
+      .filter(l => l.stage_id === s.id)
+      .map(l => ({
+        id: l.id,
+        t: l.title,
+        d: l.description || '',
+        o: l.learning_objectives || [],
+        hw: '',
+        stageId: s.id,
+        stageTitle: s.title,
+        number: l.lesson_order
+      }))
+  }));
+
+  ALL_LESSONS = STAGES.reduce((acc, s) => acc.concat(s.lessons), []);
+
+  SESSIONS = sessions.map(s => ({
+    id: s.id,
+    number: 'Session ' + (s.session_number || '—'),
+    title: s.title,
+    desc: s.description || '',
+    start_time: s.start_time,
+    end_time: s.end_time,
+    lessonId: s.lesson_id,
+    cancelled: s.session_status === 'cancelled',
+    link: s.meeting_url || ''
+  }));
+
+  const submissionByAssignment = {};
+  (subsRes.data || []).forEach(sub => { submissionByAssignment[sub.assignment_id] = sub; });
+
+  ASSIGNMENTS = assignments.map(a => {
+    const sub = submissionByAssignment[a.id];
+    let status = 'pending';
+    if (sub) {
+      if (sub.submission_status === 'approved') status = 'approved';
+      else if (sub.submission_status === 'requires_revision') status = 'revision';
+      else if (sub.submission_status === 'overdue') status = 'overdue';
+      else status = 'submitted';
+    } else if (a.due_date && new Date(a.due_date) < new Date()) {
+      status = 'overdue';
+    }
+    return {
+      id: a.id,
+      title: a.title,
+      lessonId: a.lesson_id,
+      due_date: a.due_date,
+      dueOffsetDays: a.due_date ? Math.round((new Date(a.due_date) - Date.now()) / 86400000) : 0,
+      status,
+      desc: a.description || '',
+      instructions: a.instructions || '',
+      objectives: [],
+      requirements: [],
+      guidelines: ''
+    };
+  });
+
+  ANNOUNCEMENTS = notifs.filter(n => !n.recipient_id).map(n => ({
+    id: n.id,
+    icon: n.notification_type === 'announcement' ? 'bell' : 'calendar',
+    tone: '',
+    title: n.title,
+    desc: n.message || '',
+    time: relativeTime(n.created_at)
+  }));
+
+  NOTIFICATIONS = notifs.filter(n => n.recipient_id).map(n => ({
+    id: n.id,
+    type: n.notification_type,
+    icon: notifyIconFor(n.notification_type),
+    tone: '',
+    title: n.title,
+    desc: n.message || '',
+    time: relativeTime(n.created_at),
+    unread: !n.is_read
+  }));
+
+  ACHIEVEMENTS = (achRes.data || []).map(a => ({
+    id: a.id,
+    code: a.code,
+    title: a.title,
+    desc: a.description || '',
+    icon: achievementIconFor(a.code),
+    test: achievementTestFor(a.code)
+  }));
+
+  state.completed = (progRes.data || [])
+    .filter(p => p.completion_status === 'completed')
+    .map(p => p.lesson_id);
+
+  state.submissions = {};
+  (subsRes.data || []).forEach(sub => {
+    state.submissions[sub.assignment_id] = {
+      text: sub.submission_text || '',
+      github: sub.submission_url || '',
+      project: '',
+      fileName: sub.file_path || '',
+      at: new Date(sub.submitted_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+    };
+  });
+
+  state.readNotifs = NOTIFICATIONS.filter(n => !n.unread).map(n => n.id);
+
+  state.profile = {
+    firstName: STUDENT.firstName,
+    lastName: STUDENT.lastName,
+    email: STUDENT.email,
+    age: STUDENT.age || 18,
+    avatar: profile.avatar_url || null
+  };
+
+  saveState();
+  return true;
+}
+
+/* ============================================================================
+   TOASTS / MODAL
+   ========================================================================== */
+function toast(message, type) {
+  const stack = $('#toast-stack');
+  if (!stack) return;
+  const el = document.createElement('div');
+  el.className = 'toast toast--' + (type || 'info');
+  const ic = type === 'success' ? 'check-circle' : type === 'error' ? 'alert' : 'info';
+  el.innerHTML = icon(ic, 'ic--sm') + '<span>' + esc(message) + '</span>';
+  stack.appendChild(el);
+  setTimeout(() => { el.classList.add('is-out'); setTimeout(() => el.remove(), 260); }, 3400);
+}
+
+let modalOpen = false;
+function openModal(html) {
+  const root = $('#modal-root');
+  const body = $('#modal-body');
+  RUNTIME.lastFocus = document.activeElement;
+  body.innerHTML = html;
+  body.scrollTop = 0;
+  root.hidden = false;
+  document.body.style.overflow = 'hidden';
+  modalOpen = true;
+  const closeBtn = $('.modal-close', root);
+  if (closeBtn) closeBtn.focus();
+}
+function closeModal() {
+  const root = $('#modal-root');
+  if (root.hidden) return;
+  root.hidden = true;
+  document.body.style.overflow = '';
+  $('#modal-body').innerHTML = '';
+  modalOpen = false;
+  if (RUNTIME.lastFocus && RUNTIME.lastFocus.focus) RUNTIME.lastFocus.focus();
+}
+function trapFocus(e) {
+  if (!modalOpen || e.key !== 'Tab') return;
+  const modal = $('#modal');
+  const focusables = $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', modal)
+    .filter(el => el.offsetParent !== null);
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
+/* ============================================================================
+   DASHBOARD
+   ========================================================================== */
+function renderDashboard() {
+  const p = state.profile;
+  const cur = currentStage();
+  const pct = overallProgress();
+
+  if (!cur || !cur.stage) return;
+
+  $('#hero-greeting').textContent = 'Welcome back, ' + (p.firstName || 'Student') + '!';
+  $('#hero-cohort').innerHTML = icon('award', 'ic--sm') + ' ' + esc(COHORT.name);
+  $('#hero-stage').innerHTML = icon('target', 'ic--sm') + ' Stage ' + cur.stage.num + ' · ' + esc(cur.stage.title);
+  $('#hero-lessons').innerHTML = icon('book', 'ic--sm') + ' ' + state.completed.length + ' of ' + ALL_LESSONS.length + ' lessons complete';
+
+  const msg = pct >= 90 ? 'You are almost at the finish line. Finish strong.'
+    : pct >= 50 ? 'You are past the halfway mark. Keep building your future.'
+    : pct >= 20 ? 'Your journey is moving forward. Keep building momentum.'
+    : 'Every expert started here. Take the first step today.';
+  $('#hero-msg').textContent = msg;
+
+  const r = 55, circ = 2 * Math.PI * r;
+  const fg = $('#hero-ring-fg');
+  fg.style.strokeDasharray = circ.toFixed(1);
+  fg.style.strokeDashoffset = circ.toFixed(1);
+  requestAnimationFrame(() => { fg.style.strokeDashoffset = (circ - (circ * pct) / 100).toFixed(1); });
+  $('#hero-ring-pct').textContent = pct + '%';
+
+  renderSessions();
+
+  const pendingAssignments = ASSIGNMENTS.filter(a => ['pending', 'overdue', 'revision'].indexOf(assignmentStatus(a)) !== -1).length;
+  const doneAssignments = ASSIGNMENTS.filter(a => ['submitted', 'approved'].indexOf(assignmentStatus(a)) !== -1).length;
+
+  let html = '<div class="stat-mini-grid">';
+  html += '<div class="stat-mini"><b>' + pct + '%</b><span>Course completion</span></div>';
+  html += '<div class="stat-mini"><b>' + state.completed.length + '</b><span>Lessons completed</span></div>';
+  html += '<div class="stat-mini"><b>' + (ALL_LESSONS.length - state.completed.length) + '</b><span>Lessons remaining</span></div>';
+  html += '<div class="stat-mini"><b>' + pendingAssignments + '</b><span>Pending assignments</span></div>';
+  html += '</div>';
+
+  html += '<div class="progress-row"><div class="pr-top"><span>Overall course completion</span><span>' + pct + '%</span></div><div class="progress"><i data-bar="' + pct + '"></i></div></div>';
+
+  STAGES.forEach(stage => {
+    const sp = stageProgress(stage);
+    html += '<div class="progress-row"><div class="pr-top"><span>Stage ' + stage.num + ' · ' + esc(stage.title) + '</span><span>' + sp.done + '/' + sp.total + '</span></div><div class="progress"><i data-bar="' + sp.pct + '"></i></div></div>';
+  });
+
+  html += '<div class="progress-row"><div class="pr-top"><span>Assignments submitted or approved</span><span>' + doneAssignments + '/' + ASSIGNMENTS.length + '</span></div><div class="progress progress--gold"><i data-bar="' + (ASSIGNMENTS.length ? Math.round((doneAssignments / ASSIGNMENTS.length) * 100) : 0) + '"></i></div></div>';
+
+  const po = $('#progress-overview');
+  po.innerHTML = html;
+  requestAnimationFrame(() => { $$('[data-bar]', po).forEach(bar => { bar.style.width = bar.dataset.bar + '%'; }); });
+
+  $('#stage-chip').textContent = 'Stage ' + cur.stage.num;
+
+  if (!ANNOUNCEMENTS.length) {
+    $('#announcements').innerHTML = '<p class="muted small" style="padding:8px 0">No announcements yet.</p>';
+  } else {
+    $('#announcements').innerHTML = ANNOUNCEMENTS.map(a => (
+      '<div class="announce">' +
+        '<div class="announce-ico' + (a.tone === 'gold' ? ' announce-ico--gold' : a.tone === 'info' ? ' announce-ico--info' : '') + '">' + icon(a.icon, 'ic--sm') + '</div>' +
+        '<div><h4>' + esc(a.title) + '</h4><p>' + esc(a.desc) + '</p><time>' + esc(a.time) + '</time></div>' +
+      '</div>'
+    )).join('');
+  }
+
+  updateTopbarAvatar();
+  updateNotifBadge();
+}
+
+function renderSessions() {
+  const grid = $('#sessions-grid');
+  if (!SESSIONS.length) {
+    grid.innerHTML = '<div class="card center" style="grid-column:1/-1;padding:34px 20px"><p class="muted">No sessions scheduled for your cohort yet.</p></div>';
+    return;
+  }
+  if (!RUNTIME.sessionsPainted) {
+    grid.innerHTML = '<div class="skeleton skel-card"></div><div class="skeleton skel-card"></div><div class="skeleton skel-card"></div>';
+    RUNTIME.sessionsPainted = true;
+    setTimeout(paintSessions, 380);
+  } else {
+    paintSessions();
+  }
+}
+
+function paintSessions() {
+  const grid = $('#sessions-grid');
+  const sorted = SESSIONS.slice().sort((a, b) => {
+    const order = { live: 0, upcoming: 1, completed: 2, cancelled: 3 };
+    const sa = sessionStatus(a), sb2 = sessionStatus(b);
+    if (order[sa] !== order[sb2]) return order[sa] - order[sb2];
+    return (RUNTIME.sessionTimes[a.id]?.start || 0) - (RUNTIME.sessionTimes[b.id]?.start || 0);
+  });
+
+  grid.innerHTML = sorted.map(s => {
+    const st = sessionStatus(s);
+    const t = RUNTIME.sessionTimes[s.id] || { start: 0, end: 0 };
+    const labelMap = { live: 'In progress', upcoming: 'Upcoming', completed: 'Completed', cancelled: 'Cancelled' };
+    const canJoin = (st === 'live' || st === 'upcoming') && !!s.link;
+
+    const countdown = st === 'live'
+      ? '<span class="countdown countdown--live" data-countdown="' + s.id + '">Live now</span>'
+      : st === 'upcoming'
+        ? '<span class="countdown" data-countdown="' + s.id + '">Starts soon</span>'
+        : '<span class="small muted">' + (st === 'cancelled' ? 'Cancelled by academy' : 'Session finished') + '</span>';
+
+    return '<article class="session-card session-card--' + st + '">' +
+        '<div class="session-top">' +
+          '<div style="min-width:0"><div class="session-num">' + esc(s.number) + '</div><h4 class="session-title">' + esc(s.title) + '</h4></div>' +
+          '<span class="status-pill status-pill--' + st + '">' + (st === 'live' ? '<span class="dot dot--pulse"></span>' : '') + labelMap[st] + '</span>' +
+        '</div>' +
+        '<p class="session-desc">' + esc(s.desc) + '</p>' +
+        '<div class="session-meta">' +
+          '<span>' + icon('calendar', 'ic--sm') + (t.start ? fmtDate(t.start) : '—') + '</span>' +
+          '<span>' + icon('clock', 'ic--sm') + (t.start ? fmtTime(t.start) : '—') + '</span>' +
+        '</div>' +
+        '<div class="session-foot">' + countdown +
+          (canJoin
+            ? '<a class="btn btn--primary btn--sm" href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">' + icon('video', 'ic--sm') + ' Join session</a>'
+            : '<button class="btn btn--sm" disabled aria-disabled="true">' + icon('video', 'ic--sm') + ' Join session</button>') +
+        '</div>' +
+      '</article>';
+  }).join('');
+
+  tickCountdowns();
+}
+
+function tickCountdowns() {
+  $$('[data-countdown]').forEach(el => {
+    const id = el.dataset.countdown;
+    const t = RUNTIME.sessionTimes[id];
+    if (!t) return;
+    const now = Date.now();
+    if (now < t.start) { el.textContent = 'Starts in ' + humanDur(t.start - now); el.classList.remove('countdown--live'); }
+    else if (now < t.end) { el.textContent = 'Live · ends in ' + humanDur(t.end - now); el.classList.add('countdown--live'); }
+    else { el.textContent = 'Session ended'; el.classList.remove('countdown--live'); }
+  });
+}
+
+/* ============================================================================
+   ROADMAP
+   ========================================================================== */
+function renderRoadmap() {
+  const map = lessonStateMap();
+  const cur = currentStage();
+  if (!cur || !cur.stage) return;
+
+  $('#rm-done').textContent = state.completed.length;
+  $('#rm-left').textContent = ALL_LESSONS.length - state.completed.length;
+  $('#rm-pct').textContent = overallProgress() + '%';
+
+  const nav = $('#stage-nav');
+  const stageLabels = ['Coding', 'AI & Projects', 'Career & Employment'];
+  nav.innerHTML = STAGES.map((s, i) => '<button data-stage-jump="' + s.id + '" class="' + (i === cur.index ? 'is-active' : '') + '">' + esc(stageLabels[i] || s.title) + '</button>').join('');
+
+  const wrap = $('#roadmap-stages');
+  wrap.innerHTML = STAGES.map(stage => {
+    const sp = stageProgress(stage);
+    const nodes = stage.lessons.map(l => {
+      const st = map[l.id];
+      const label = st === 'completed' ? 'Completed' : st === 'available' ? 'Available' : 'Locked';
+      const inner = st === 'completed' ? icon('check') : st === 'available' ? icon('play') : icon('lock');
+      const cls = st === 'completed' ? 'is-done' : st === 'available' ? 'is-open' : 'is-locked';
+      return '<li class="node-wrap ' + cls + '">' +
+          '<button class="node node--' + st + '" data-lesson="' + l.id + '" ' + (st === 'locked' ? 'aria-disabled="true" ' : '') + 'aria-label="Lesson ' + l.number + ': ' + esc(l.t) + ' — ' + label + '">' + inner + '</button>' +
+          '<span class="node-label">' + esc(l.t) + '</span>' +
+          '<span class="node-state">' + label + '</span>' +
+        '</li>';
+    }).join('');
+
+    return '<section class="stage" id="' + stage.id + '" aria-labelledby="' + stage.id + '-h">' +
+        '<header class="stage-head">' +
+          '<span class="stage-num">Stage ' + stage.num + '</span>' +
+          '<h2 id="' + stage.id + '-h">' + esc(stage.title) + '</h2>' +
+          '<p>' + esc(stage.desc) + '</p>' +
+          '<div class="stage-prog"><span class="sp-label">' + sp.done + ' / ' + sp.total + '</span><div class="progress"><i style="width:' + sp.pct + '%"></i></div><span class="sp-label">' + sp.pct + '%</span></div>' +
+        '</header>' +
+        '<div class="path-wrap" data-path-stage="' + stage.id + '">' +
+          '<svg class="path-svg" aria-hidden="true"><path class="path-base"/><path class="path-done"/></svg>' +
+          '<ol class="path-nodes">' + nodes + '</ol>' +
+        '</div>' +
+      '</section>' +
+      '<div class="stage-divider"></div>';
+  }).join('');
+
+  requestAnimationFrame(layoutPaths);
+}
+
+function smoothPath(pts) {
+  if (pts.length < 2) return '';
+  let d = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+    const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+    d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+  }
+  return d;
+}
+
+function layoutPaths() {
+  const isMobile = window.innerWidth < 640;
+  $$('.path-wrap').forEach(wrap => {
+    const stageId = wrap.dataset.pathStage;
+    const stage = STAGES.find(s => s.id === stageId);
+    if (!stage) return;
+    const nodes = $$('.node-wrap', wrap);
+    const W = wrap.clientWidth;
+    if (!W || !nodes.length) return;
+
+    const nodeEl = $('.node', nodes[0]);
+    const size = nodeEl ? nodeEl.offsetWidth || (isMobile ? 62 : 74) : 74;
+    const gap = isMobile ? 108 : 132;
+    const amp = Math.min(W * 0.30, isMobile ? 96 : 178);
+    const startY = 46;
+    const points = [];
+
+    nodes.forEach((n, i) => {
+      const y = startY + i * gap;
+      const x = W / 2 + Math.sin(i * 0.95 + 0.45) * amp - size / 2;
+      n.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      points.push({ x: x + size / 2, y: y + size / 2 });
+    });
+
+    wrap.style.height = (startY + (nodes.length - 1) * gap + size + 62) + 'px';
+
+    const svg = $('.path-svg', wrap);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + wrap.offsetHeight);
+
+    const base = $('.path-base', svg);
+    const done = $('.path-done', svg);
+    base.setAttribute('d', smoothPath(points));
+
+    const completedCount = stage.lessons.filter(l => state.completed.indexOf(l.id) !== -1).length;
+    if (completedCount > 0) {
+      const slice = points.slice(0, Math.min(points.length, completedCount + 1));
+      done.setAttribute('d', smoothPath(slice));
+      done.style.opacity = '1';
+    } else {
+      done.setAttribute('d', '');
+      done.style.opacity = '0';
+    }
+  });
+}
+
+/* ============================================================================
+   ASSIGNMENTS
+   ========================================================================== */
+const ASSIGN_TABS = [
+  { id: 'all', label: 'All' },
+  { id: 'pending', label: 'Pending' },
+  { id: 'submitted', label: 'Submitted' },
+  { id: 'approved', label: 'Approved' },
+  { id: 'revision', label: 'Revision' },
+  { id: 'overdue', label: 'Overdue' }
+];
+let assignmentFilter = 'all';
+
+function renderAssignments() {
+  const tabs = $('#assignment-tabs');
+  tabs.innerHTML = ASSIGN_TABS.map(t => {
+    const count = t.id === 'all' ? ASSIGNMENTS.length : ASSIGNMENTS.filter(a => assignmentStatus(a) === t.id).length;
+    return '<button class="tab' + (assignmentFilter === t.id ? ' is-active' : '') + '" role="tab" aria-selected="' + (assignmentFilter === t.id) + '" data-filter="' + t.id + '">' + esc(t.label) + '<span class="count">' + count + '</span></button>';
+  }).join('');
+
+  const list = ASSIGNMENTS.filter(a => assignmentFilter === 'all' || assignmentStatus(a) === assignmentFilter);
+  const grid = $('#assignments-grid');
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="card center" style="grid-column:1/-1;padding:44px 20px"><div class="ach-medal" style="margin-bottom:14px">' + icon('check-circle', 'ic--lg') + '</div><h4 style="font-size:15px;font-weight:800">Nothing here</h4><p class="muted small" style="margin-top:4px">No assignments match this filter.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(a => {
+    const st = assignmentStatus(a);
+    const due = assignmentDue(a);
+    const overdue = st === 'overdue' || (due && due < Date.now() && (st === 'pending' || st === 'revision'));
+    const lesson = ALL_LESSONS.find(l => l.id === a.lessonId);
+    const statusLabel = { pending: 'Pending', submitted: 'Submitted', approved: 'Approved', revision: 'Revision', overdue: 'Overdue' }[st] || st;
+
+    return '<button class="assign-card" data-assignment="' + a.id + '">' +
+        '<div class="row--between" style="align-items:flex-start"><span class="assign-lesson">' + icon('book', 'ic--sm') + esc(lesson ? lesson.t : 'General') + '</span><span class="status-pill status-pill--' + st + '">' + statusLabel + '</span></div>' +
+        '<h4>' + esc(a.title) + '</h4>' +
+        '<p>' + esc(a.desc) + '</p>' +
+        '<div class="assign-meta">' +
+          '<span class="due' + (overdue ? ' due--overdue' : '') + '">' + icon('calendar', 'ic--sm') + (overdue ? 'Was due ' : 'Due ') + (due ? fmtDate(due) : '—') + '</span>' +
+          '<span class="small strong" style="color:var(--green-700)">View details →</span>' +
+        '</div>' +
+      '</button>';
+  }).join('');
+}
+
+/* ============================================================================
+   PROFILE
+   ========================================================================== */
+function renderProfile() {
+  const p = state.profile;
+  const cur = currentStage();
+  if (!cur || !cur.stage) return;
+
+  $('#profile-name').textContent = (p.firstName + ' ' + p.lastName).trim() || 'Student';
+  $('#profile-email').textContent = p.email || '';
+  $('#profile-age').textContent = p.age || '—';
+  $('#profile-enrolled').textContent = STUDENT.enrolled || '—';
+  $('#profile-cohort').textContent = COHORT.name;
+  $('#profile-stage').textContent = 'Stage ' + cur.stage.num + ' · ' + cur.stage.title;
+
+  const avWrap = $('#profile-avatar-wrap');
+  const existing = $('#profile-avatar-img');
+  if (existing) existing.remove();
+  const initEl = $('#profile-initials');
+  if (p.avatar) {
+    initEl.style.display = 'none';
+    const img = document.createElement('img');
+    img.id = 'profile-avatar-img';
+    img.src = p.avatar;
+    img.alt = 'Profile picture';
+    avWrap.insertBefore(img, avWrap.firstChild);
+  } else {
+    initEl.style.display = '';
+    initEl.textContent = initials(p.firstName, p.lastName);
+  }
+
+  const pendingCount = ASSIGNMENTS.filter(a => ['pending', 'overdue', 'revision'].indexOf(assignmentStatus(a)) !== -1).length;
+  const doneCount = ASSIGNMENTS.filter(a => ['submitted', 'approved'].indexOf(assignmentStatus(a)) !== -1).length;
+
+  const stats = [
+    { label: 'Overall progress', value: overallProgress() + '%', icon: 'trending' },
+    { label: 'Lessons completed', value: state.completed.length, icon: 'book' },
+    { label: 'Assignments done', value: doneCount, icon: 'check-circle' },
+    { label: 'Pending assignments', value: pendingCount, icon: 'file' },
+    { label: 'Total lessons', value: ALL_LESSONS.length, icon: 'calendar' },
+    { label: 'Cohort', value: COHORT.name, icon: 'award', gold: true }
+  ];
+
+  $('#stats-grid').innerHTML = stats.map(s =>
+    '<div class="stat-card"><div class="sc-ico' + (s.gold ? ' sc-ico--gold' : '') + '">' + icon(s.icon, 'ic--sm') + '</div><b>' + esc(String(s.value)) + '</b><span>' + esc(s.label) + '</span></div>'
+  ).join('');
+
+  const unlocked = ACHIEVEMENTS.filter(a => a.test(state));
+  $('#ach-count').textContent = unlocked.length + ' / ' + ACHIEVEMENTS.length + ' unlocked';
+  $('#achievements').innerHTML = ACHIEVEMENTS.map(a => {
+    const on = a.test(state);
+    return '<div class="ach ' + (on ? 'ach--unlocked' : '') + '"><div class="ach-medal">' + icon(a.icon, 'ic--lg') + '</div><h5>' + esc(a.title) + '</h5><p>' + esc(a.desc) + '</p><div class="ach-state">' + (on ? 'Unlocked' : 'Locked') + '</div></div>';
+  }).join('');
+
+  $('#pf-first').value = p.firstName || '';
+  $('#pf-last').value = p.lastName || '';
+  $('#pf-email').value = p.email || '';
+  $('#pf-age').value = p.age || '';
+}
+
+function updateTopbarAvatar() {
+  const btn = $('#top-avatar');
+  if (!btn) return;
+  const p = state.profile;
+  btn.innerHTML = '';
+  if (p.avatar) {
+    const img = document.createElement('img');
+    img.src = p.avatar; img.alt = 'Profile';
+    btn.appendChild(img);
+  } else {
+    btn.textContent = initials(p.firstName, p.lastName);
+  }
+  btn.setAttribute('aria-label', 'Open profile');
+}
+
+/* ============================================================================
+   NOTIFICATIONS
+   ========================================================================== */
+function isRead(n) { return state.readNotifs.indexOf(n.id) !== -1 || !n.unread; }
+
+function updateNotifBadge() {
+  const unread = NOTIFICATIONS.filter(n => !isRead(n)).length;
+  const badge = $('#notif-badge');
+  if (!badge) return;
+  if (unread > 0) {
+    badge.hidden = false;
+    badge.textContent = unread > 9 ? '9+' : String(unread);
+    $('#bell-btn').setAttribute('aria-label', 'Notifications, ' + unread + ' unread');
+  } else {
+    badge.hidden = true;
+    $('#bell-btn').setAttribute('aria-label', 'Notifications');
+  }
+}
+
+function renderNotifications() {
+  updateNotifBadge();
+  const list = $('#notif-list');
+  if (!list) return;
+  if (!NOTIFICATIONS.length) {
+    list.innerHTML = '<div class="notif-empty">' + icon('bell', 'ic--lg') + '<p style="margin-top:8px">No notifications yet.</p></div>';
+    return;
+  }
+  list.innerHTML = NOTIFICATIONS.map(n => {
+    const unread = !isRead(n);
+    return '<button class="notif-item ' + (unread ? 'is-unread' : '') + '" data-notif="' + n.id + '">' +
+        '<div class="notif-ico">' + icon(n.icon, 'ic--sm') + '</div>' +
+        '<div style="min-width:0;flex:1"><h4>' + esc(n.title) + '</h4><p>' + esc(n.desc) + '</p><time>' + esc(n.time) + '</time></div>' +
+        (unread ? '<span class="notif-unread-dot" aria-label="Unread"></span>' : '') +
+      '</button>';
+  }).join('');
+}
+
+function openNotifPanel() {
+  if ($('#notif-panel')) return;
+  const backdrop = document.createElement('div');
+  backdrop.className = 'notif-backdrop';
+  backdrop.id = 'notif-backdrop';
+  document.body.appendChild(backdrop);
+  const panel = document.createElement('div');
+  panel.className = 'notif-panel';
+  panel.id = 'notif-panel';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'Notifications');
+  panel.innerHTML = '<div class="notif-head"><h3>Notifications</h3><button class="btn btn--ghost btn--sm" id="mark-all-read">Mark all read</button></div><div class="notif-list" id="notif-list"></div>';
+  document.body.appendChild(panel);
+  renderNotifications();
+  $('#bell-btn').setAttribute('aria-expanded', 'true');
+  backdrop.addEventListener('click', closeNotifPanel);
+}
+
+function closeNotifPanel() {
+  const panel = $('#notif-panel');
+  const backdrop = $('#notif-backdrop');
+  if (panel) panel.remove();
+  if (backdrop) backdrop.remove();
+  $('#bell-btn').setAttribute('aria-expanded', 'false');
+}
+
+/* ============================================================================
+   MODALS
+   ========================================================================== */
+function openLessonModal(lessonId) {
+  const map = lessonStateMap();
+  const st = map[lessonId];
+  if (st === 'locked') { toast('Complete the previous lesson first.', 'error'); return; }
+  const lesson = ALL_LESSONS.find(l => l.id === lessonId);
+  if (!lesson) return;
+  const stage = STAGES.find(s => s.id === lesson.stageId);
+  const session = SESSIONS.find(s => !s.cancelled && s.lessonId === lessonId);
+  const relatedAssignment = ASSIGNMENTS.find(a => a.lessonId === lessonId);
+  const statusText = st === 'completed' ? 'Completed' : 'Available';
+
+  let html = '<span class="chip' + (st === 'completed' ? ' chip--gold' : '') + '" style="margin-bottom:12px">' + icon(st === 'completed' ? 'check-circle' : 'play', 'ic--sm') + ' ' + statusText + '</span>' +
+    '<h2 id="modal-title">' + esc(lesson.t) + '</h2>' +
+    '<p class="modal-sub">Stage ' + stage.num + ' · ' + esc(stage.title) + ' — Lesson ' + lesson.number + '</p>' +
+    '<div class="modal-section"><h4>Overview</h4><p>' + esc(lesson.d) + '</p></div>' +
+    (lesson.o.length ? '<div class="modal-section"><h4>Learning objectives</h4><ul>' + lesson.o.map(o => '<li>' + icon('check', 'ic--sm') + '<span>' + esc(o) + '</span></li>').join('') + '</ul></div>' : '') +
+    '<div class="modal-section"><h4>Related live session</h4>' +
+      (session ? '<div class="info-grid"><div class="info-box"><span>Session</span><b>' + esc(session.title) + '</b></div><div class="info-box"><span>Time</span><b>' + (RUNTIME.sessionTimes[session.id] ? fmtDate(RUNTIME.sessionTimes[session.id].start) + ' · ' + fmtTime(RUNTIME.sessionTimes[session.id].start) : '—') + '</b></div></div>'
+        : '<p class="muted small">No live session scheduled for this lesson yet.</p>') +
+    '</div>' +
+    '<div class="modal-actions">' +
+      (relatedAssignment
+        ? '<button class="btn btn--outline" data-open-assignment="' + relatedAssignment.id + '">' + icon('file', 'ic--sm') + ' View assignment</button>'
+        : '<button class="btn btn--outline" disabled aria-disabled="true">' + icon('file', 'ic--sm') + ' No assignment</button>') +
+      (st === 'available'
+        ? '<button class="btn btn--primary" data-complete-lesson="' + lesson.id + '">' + icon('check', 'ic--sm') + ' Mark as complete</button>'
+        : '<button class="btn btn--primary" disabled aria-disabled="true">' + icon('check', 'ic--sm') + ' Lesson completed</button>') +
+      '<button class="btn btn--ghost" data-close-modal>Close</button>' +
+    '</div>';
+
+  openModal(html);
+}
+
+async function completeLesson(lessonId) {
+  if (state.completed.indexOf(lessonId) !== -1) return;
+
+  const btn = $('[data-complete-lesson="' + lessonId + '"]');
+  const original = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Saving…'; }
+
+  try {
+    const { error } = await sb.rpc('mark_lesson_complete', { p_lesson_id: lessonId });
+    if (error) throw error;
+
+    state.completed.push(lessonId);
+    saveState();
+    closeModal();
+
+    const lesson = ALL_LESSONS.find(l => l.id === lessonId);
+    toast('Lesson completed: ' + (lesson ? lesson.t : ''), 'success');
+
+    const stage = STAGES.find(s => s.lessons.some(l => l.id === lessonId));
+    if (stage && stage.lessons.every(l => state.completed.indexOf(l.id) !== -1)) {
+      setTimeout(() => toast('Stage ' + stage.num + ' complete — ' + stage.title + '! 🎉', 'success'), 700);
+    }
+    refreshAll();
+  } catch (err) {
+    toast(err.message || 'Could not save progress.', 'error');
+    if (btn) { btn.disabled = false; btn.innerHTML = original; }
+  }
+}
+
+function openAssignmentModal(assignmentId) {
+  const a = ASSIGNMENTS.find(x => x.id === assignmentId);
+  if (!a) return;
+  const st = assignmentStatus(a);
+  const lesson = ALL_LESSONS.find(l => l.id === a.lessonId);
+  const due = assignmentDue(a);
+  const submission = state.submissions[a.id];
+  const canSubmit = ['pending', 'overdue', 'revision'].indexOf(st) !== -1;
+  const statusLabel = { pending: 'Pending', submitted: 'Submitted', approved: 'Approved', revision: 'Revision', overdue: 'Overdue' }[st] || st;
+
+  let html = '<span class="status-pill status-pill--' + st + '" style="margin-bottom:12px">' + statusLabel + '</span>' +
+    '<h2 id="modal-title">' + esc(a.title) + '</h2>' +
+    '<p class="modal-sub">Related lesson: ' + esc(lesson ? lesson.t : '—') + '</p>' +
+    '<div class="modal-section"><h4>Description</h4><p>' + esc(a.desc) + '</p></div>' +
+    (a.instructions ? '<div class="modal-section"><h4>Instructions</h4><p>' + esc(a.instructions) + '</p></div>' : '') +
+    '<div class="modal-section"><h4>Details</h4><div class="info-grid"><div class="info-box"><span>Due date</span><b>' + (due ? fmtDateLong(due) : '—') + '</b></div><div class="info-box"><span>Related lesson</span><b>' + esc(lesson ? lesson.t : '—') + '</b></div></div></div>';
+
+  if (canSubmit) {
+    html += '<div class="modal-section"><h4>Submit your work</h4>' +
+        '<div class="field" id="sub-text-field"><label for="sub-text">Your answer / notes</label><textarea class="input" id="sub-text" placeholder="Paste your code, notes, or a summary of your work…"></textarea><div class="field-error">' + icon('alert', 'ic--sm') + '<span>Please write at least 20 characters.</span></div></div>' +
+        '<div class="field" id="sub-github-field"><label for="sub-github">Link (GitHub, project URL) <span class="muted tiny">(optional)</span></label><input class="input" id="sub-github" type="url" placeholder="https://github.com/username/repo" /><div class="field-error">' + icon('alert', 'ic--sm') + '<span>Please enter a valid URL.</span></div></div>' +
+        '<div id="sub-alert" hidden style="margin-bottom:12px"></div>' +
+      '</div>' +
+      '<div class="modal-actions">' +
+        '<button class="btn btn--primary" id="submit-assignment" data-assignment-submit="' + a.id + '">' + icon('send', 'ic--sm') + ' Confirm submission</button>' +
+        '<button class="btn btn--ghost" data-close-modal>Cancel</button>' +
+      '</div>';
+  } else {
+    html += '<div class="modal-section"><h4>Your submission</h4>' +
+      (submission ? '<div class="info-grid"><div class="info-box"><span>Submitted</span><b>' + esc(submission.at) + '</b></div><div class="info-box"><span>Status</span><b>' + statusLabel + '</b></div></div>' +
+        (submission.text ? '<div class="info-box" style="margin-top:10px"><span>Notes</span><b style="font-weight:500;font-size:12.8px;line-height:1.6;display:block">' + esc(submission.text) + '</b></div>' : '') +
+        (submission.github ? '<div class="info-box" style="margin-top:10px"><span>Link</span><b style="font-weight:500;font-size:12.8px;word-break:break-all">' + esc(submission.github) + '</b></div>' : '')
+        : '<p class="muted small">No submission recorded.</p>') +
+      '</div>' +
+      '<div class="modal-actions"><button class="btn btn--ghost" data-close-modal>Close</button></div>';
+  }
+
+  openModal(html);
+}
+
+async function handleAssignmentSubmit(assignmentId) {
+  const textEl = $('#sub-text');
+  const ghEl = $('#sub-github');
+  const alertBox = $('#sub-alert');
+  let ok = true;
+
+  const textField = $('#sub-text-field');
+  if (!textEl.value.trim() || textEl.value.trim().length < 20) { textField.classList.add('has-error'); ok = false; }
+  else textField.classList.remove('has-error');
+
+  const ghField = $('#sub-github-field');
+  if (ghEl.value.trim() && !isUrl(ghEl.value)) { ghField.classList.add('has-error'); ok = false; }
+  else ghField.classList.remove('has-error');
+
+  if (!ok) {
+    alertBox.hidden = false;
+    alertBox.className = 'alert alert--error';
+    alertBox.innerHTML = icon('alert', 'ic--sm') + '<span>Please fix the highlighted fields before submitting.</span>';
+    return;
+  }
+
+  const btn = $('#submit-assignment');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Submitting…'; }
+
+  try {
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) throw new Error('Not signed in');
+
+    const { error } = await sb.from('submissions').insert({
+      assignment_id: assignmentId,
+      student_id: user.id,
+      submission_text: textEl.value.trim(),
+      submission_url: ghEl.value.trim() || null,
+      submission_status: 'submitted'
+    });
+    if (error) throw error;
+
+    state.submissions[assignmentId] = {
+      text: textEl.value.trim(),
+      github: ghEl.value.trim(),
+      at: new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+    };
+    const asg = ASSIGNMENTS.find(a => a.id === assignmentId);
+    if (asg) asg.status = 'submitted';
+
+    saveState();
+    closeModal();
+    toast('Assignment submitted successfully.', 'success');
+    refreshAll();
+  } catch (err) {
+    if (btn) { btn.disabled = false; btn.innerHTML = icon('send', 'ic--sm') + ' Confirm submission'; }
+    alertBox.hidden = false;
+    alertBox.className = 'alert alert--error';
+    alertBox.innerHTML = icon('alert', 'ic--sm') + '<span>' + esc(err.message || 'Submission failed.') + '</span>';
+  }
+}
+
+/* ============================================================================
+   NAVIGATION
+   ========================================================================== */
+const VIEWS = ['dashboard', 'roadmap', 'assignments', 'profile', 'feedback'];
+const PAGE_META = {
+  dashboard:   { t: 'Dashboard', s: 'Your learning at a glance' },
+  roadmap:     { t: 'Learning Roadmap', s: 'Your journey, one lesson at a time' },
+  assignments: { t: 'Assignments', s: 'Everything you need to complete' },
+  profile:     { t: 'My Profile', s: 'Progress, achievements and settings' },
+  feedback:    { t: 'Feedback & Support', s: 'We are here to help you move forward' }
+};
+
+function navigate(view) {
+  if (VIEWS.indexOf(view) === -1) view = 'dashboard';
+  RUNTIME.view = view;
+  closeNotifPanel();
+
+  VIEWS.forEach(v => { const el = $('#view-' + v); if (el) el.hidden = (v !== view); });
+  $$('[data-nav]').forEach(btn => {
+    const active = btn.dataset.nav === view;
+    btn.classList.toggle('is-active', active);
+    if (active) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  });
+
+  const meta = PAGE_META[view];
+  $('#page-title').textContent = meta.t;
+  $('#page-sub').textContent = meta.s;
+
+  if (view === 'dashboard') renderDashboard();
+  if (view === 'roadmap') { renderRoadmap(); requestAnimationFrame(layoutPaths); }
+  if (view === 'assignments') renderAssignments();
+  if (view === 'profile') renderProfile();
+  window.scrollTo(0, 0);
+}
+
+function refreshAll() {
+  updateTopbarAvatar();
+  updateNotifBadge();
+  if (RUNTIME.view === 'dashboard') renderDashboard();
+  if (RUNTIME.view === 'roadmap') { renderRoadmap(); requestAnimationFrame(layoutPaths); }
+  if (RUNTIME.view === 'assignments') renderAssignments();
+  if (RUNTIME.view === 'profile') renderProfile();
+}
+
+/* ============================================================================
+   AUTH
+   ========================================================================== */
+function showApp() {
+  $('#login-screen').hidden = true;
+  $('#app').hidden = false;
+  document.body.classList.add('is-app');
+  if (state.sidebarCollapsed) document.body.classList.add('sb-collapsed');
+  navigate(RUNTIME.view || 'dashboard');
+  updateTopbarAvatar();
+  updateNotifBadge();
+}
+
+function showLogin() {
+  $('#app').hidden = true;
+  $('#login-screen').hidden = false;
+  document.body.classList.remove('is-app');
+}
+
+async function doLogin(e) {
+  e.preventDefault();
+  const emailEl = $('#email');
+  const pwEl = $('#password');
+  const emailField = $('#f-email');
+  const pwField = $('#f-password');
+  const alertBox = $('#login-alert');
+  const btn = $('#login-btn');
+
+  let ok = true;
+  alertBox.hidden = true;
+
+  if (!isEmail(emailEl.value)) { emailField.classList.add('has-error'); ok = false; }
+  else emailField.classList.remove('has-error');
+  if (pwEl.value.length < 6) { pwField.classList.add('has-error'); ok = false; }
+  else pwField.classList.remove('has-error');
+  if (!ok) return;
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Signing in…';
+
+  try {
+    const { error } = await sb.auth.signInWithPassword({ email: emailEl.value.trim(), password: pwEl.value });
+    if (error) throw error;
+
+    state.authed = true;
+    saveState();
+
+    const loaded = await fetchLiveData();
+    if (!loaded) throw new Error('Signed in, but no profile found. Ask the academy to complete your setup.');
+
+    initRuntimeTimes();
+    showApp();
+    toast('Welcome back, ' + (state.profile.firstName || 'Student') + '!', 'success');
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = 'Sign in ' + icon('arrow-right', 'ic--sm');
+    alertBox.hidden = false;
+    alertBox.className = 'alert alert--error';
+    alertBox.innerHTML = icon('alert', 'ic--sm') + '<span>' + esc(err.message || 'Sign in failed.') + '</span>';
+  }
+}
+
+async function doLogout() {
+  try { await sb.auth.signOut(); } catch (err) {}
+  state.authed = false;
+  state.completed = [];
+  state.submissions = {};
+  state.readNotifs = [];
+  state.profile = { firstName: '', lastName: '', email: '', age: null, avatar: null };
+  saveState();
+  closeModal();
+  closeNotifPanel();
+  showLogin();
+  toast('You have been logged out.', 'info');
+  const pw = $('#password');
+  if (pw) pw.value = '';
+}
+
+/* ============================================================================
+   FEEDBACK
+   ========================================================================== */
+function initFeedbackForm() {
+  const form = $('#feedback-form');
+  if (!form) return;
+  const subject = $('#fb-subject');
+  const category = $('#fb-category');
+  const message = $('#fb-message');
+  const counter = $('#fb-count');
+  const submitBtn = $('#fb-submit');
+  const alertBox = $('#fb-alert');
+  let submitting = false;
+
+  message.addEventListener('input', () => {
+    const len = message.value.length;
+    counter.textContent = len + ' / 800';
+    counter.classList.toggle('is-warn', len > 700 && len <= 800);
+    counter.classList.toggle('is-over', len >= 800);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (submitting) return;
+    alertBox.hidden = true;
+    let ok = true;
+
+    const subjField = $('#fb-subject-field');
+    if (subject.value.trim().length < 4) { subjField.classList.add('has-error'); ok = false; }
+    else subjField.classList.remove('has-error');
+
+    const catField = $('#fb-category-field');
+    if (!category.value) { catField.classList.add('has-error'); ok = false; }
+    else catField.classList.remove('has-error');
+
+    const msgField = $('#fb-message-field');
+    if (message.value.trim().length < 20) { msgField.classList.add('has-error'); ok = false; }
+    else msgField.classList.remove('has-error');
+
+    if (!ok) {
+      alertBox.hidden = false;
+      alertBox.className = 'alert alert--error';
+      alertBox.innerHTML = icon('alert', 'ic--sm') + '<span>Please correct the highlighted fields.</span>';
+      return;
+    }
+
+    submitting = true;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner"></span> Sending…';
+
+    try {
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user) throw new Error('Not signed in');
+
+      const { error } = await sb.from('feedback').insert({
+        student_id: user.id,
+        subject: subject.value.trim(),
+        category: category.value,
+        message: message.value.trim(),
+        status: 'open'
+      });
+      if (error) throw error;
+
+      alertBox.hidden = false;
+      alertBox.className = 'alert alert--success';
+      alertBox.innerHTML = icon('check-circle', 'ic--sm') + '<span><b>Message sent.</b> Your feedback has been recorded and the support team will review it.</span>';
+
+      form.reset();
+      counter.textContent = '0 / 800';
+      counter.classList.remove('is-warn', 'is-over');
+      $$('.field', form).forEach(f => f.classList.remove('has-error'));
+      toast('Feedback submitted.', 'success');
+    } catch (err) {
+      alertBox.hidden = false;
+      alertBox.className = 'alert alert--error';
+      alertBox.innerHTML = icon('alert', 'ic--sm') + '<span>' + esc(err.message || 'Could not send feedback.') + '</span>';
+    } finally {
+      submitting = false;
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = icon('send', 'ic--sm') + ' Submit message';
+    }
+  });
+}
+
+/* ============================================================================
+   EVENT WIRING
+   ========================================================================== */
+function initEvents() {
+  $('#login-form').addEventListener('submit', doLogin);
+
+  $('#toggle-pw').addEventListener('click', () => {
+    const input = $('#password');
+    const btn = $('#toggle-pw');
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', String(show));
+    btn.innerHTML = icon(show ? 'eye-off' : 'eye');
+  });
+
+  $('#forgot-link').addEventListener('click', () => {
+    toast('Contact your academy administrator to reset your password.', 'info');
+  });
+
+  $('#email').addEventListener('input', () => $('#f-email').classList.remove('has-error'));
+  $('#password').addEventListener('input', () => $('#f-password').classList.remove('has-error'));
+
+  document.addEventListener('click', (e) => {
+    const nav = e.target.closest('[data-nav]');
+    if (nav) { e.preventDefault(); navigate(nav.dataset.nav); }
+  });
+
+  $('#logout-btn').addEventListener('click', doLogout);
+  $('#profile-logout').addEventListener('click', doLogout);
+
+  $('#collapse-btn').addEventListener('click', () => {
+    const collapsed = document.body.classList.toggle('sb-collapsed');
+    state.sidebarCollapsed = collapsed;
+    saveState();
+    setTimeout(layoutPaths, 320);
+  });
+
+  $('#bell-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if ($('#notif-panel')) closeNotifPanel();
+    else openNotifPanel();
+  });
+
+  document.addEventListener('click', (e) => {
+    const panel = $('#notif-panel');
+    if (!panel) return;
+    if (e.target.closest('#notif-panel') || e.target.closest('#bell-btn')) return;
+    closeNotifPanel();
+  });
+
+  document.addEventListener('click', (e) => {
+    const notif = e.target.closest('[data-notif]');
+    if (notif) {
+      const id = notif.dataset.notif;
+      if (state.readNotifs.indexOf(id) === -1) state.readNotifs.push(id);
+      saveState();
+      sb.from('notifications').update({ is_read: true }).eq('id', id).then(() => {});
+      renderNotifications();
+      updateNotifBadge();
+      return;
+    }
+    if (e.target.closest('#mark-all-read')) {
+      NOTIFICATIONS.forEach(n => { if (state.readNotifs.indexOf(n.id) === -1) state.readNotifs.push(n.id); });
+      saveState();
+      sb.from('notifications').update({ is_read: true }).eq('recipient_id', (NOTIFICATIONS[0] && NOTIFICATIONS[0].recipientId) || '').then(() => {});
+      renderNotifications();
+      updateNotifBadge();
+      toast('All notifications marked as read.', 'success');
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close-modal]')) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (modalOpen) { closeModal(); return; }
+      if ($('#notif-panel')) { closeNotifPanel(); return; }
+    }
+    trapFocus(e);
+  });
+
+  document.addEventListener('click', (e) => {
+    const node = e.target.closest('[data-lesson]');
+    if (node) { openLessonModal(node.dataset.lesson); return; }
+    const comp = e.target.closest('[data-complete-lesson]');
+    if (comp) { completeLesson(comp.dataset.completeLesson); return; }
+    const openAssign = e.target.closest('[data-open-assignment]');
+    if (openAssign) { closeModal(); setTimeout(() => openAssignmentModal(openAssign.dataset.openAssignment), 120); return; }
+  });
+
+  $('#stage-nav').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-stage-jump]');
+    if (!btn) return;
+    const target = document.getElementById(btn.dataset.stageJump);
+    if (target) { const y = target.getBoundingClientRect().top + window.pageYOffset - 80; window.scrollTo({ top: y, behavior: 'smooth' }); }
+    $$('#stage-nav button').forEach(b => b.classList.toggle('is-active', b === btn));
+  });
+
+  $('#assignment-tabs').addEventListener('click', (e) => {
+    const tab = e.target.closest('[data-filter]');
+    if (!tab) return;
+    assignmentFilter = tab.dataset.filter;
+    renderAssignments();
+  });
+
+  $('#assignments-grid').addEventListener('click', (e) => {
+    const card = e.target.closest('[data-assignment]');
+    if (card) openAssignmentModal(card.dataset.assignment);
+  });
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-assignment-submit]');
+    if (btn) handleAssignmentSubmit(btn.dataset.assignmentSubmit);
+  });
+
+  $('#avatar-btn').addEventListener('click', () => $('#avatar-input').click());
+  $('#avatar-input').addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { toast('Choose an image file.', 'error'); return; }
+    if (f.size > 2 * 1024 * 1024) { toast('Image must be under 2 MB.', 'error'); return; }
+
+    try {
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user) throw new Error('Not signed in');
+      const path = user.id + '/' + Date.now() + '-' + f.name.replace(/[^a-zA-Z0-9.\-_]/g, '_');
+      const { error: upErr } = await sb.storage.from('avatars').upload(path, f, { upsert: true });
+      if (upErr) throw upErr;
+      const { data: urlData } = sb.storage.from('avatars').getPublicUrl(path);
+      const publicUrl = urlData.publicUrl;
+      const { error: updErr } = await sb.from('profiles').update({ avatar_url: publicUrl }).eq('id', user.id);
+      if (updErr) throw updErr;
+      state.profile.avatar = publicUrl;
+      saveState();
+      renderProfile();
+      updateTopbarAvatar();
+      toast('Profile picture updated.', 'success');
+    } catch (err) {
+      toast(err.message || 'Upload failed.', 'error');
+    }
+  });
+
+  $('#profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const first = $('#pf-first').value.trim();
+    const last = $('#pf-last').value.trim();
+    const age = parseInt($('#pf-age').value, 10);
+
+    if (!first || !last) { toast('First and last name are required.', 'error'); return; }
+    if (!age || age < 10 || age > 99) { toast('Age must be between 10 and 99.', 'error'); return; }
+
+    try {
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user) throw new Error('Not signed in');
+
+      const dob = new Date();
+      dob.setFullYear(dob.getFullYear() - age);
+      const { error } = await sb.from('profiles').update({
+        full_name: first + ' ' + last,
+        date_of_birth: dob.toISOString().slice(0, 10)
+      }).eq('id', user.id);
+      if (error) throw error;
+
+      state.profile.firstName = first;
+      state.profile.lastName = last;
+      state.profile.age = age;
+      saveState();
+      renderProfile();
+      updateTopbarAvatar();
+      toast('Profile updated.', 'success');
+    } catch (err) {
+      toast(err.message || 'Could not save profile.', 'error');
+    }
+  });
+
+  $('#password-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nw = $('#pw-new').value;
+    const cf = $('#pw-confirm').value;
+    if (nw.length < 6) { toast('New password must be at least 6 characters.', 'error'); return; }
+    if (nw !== cf) { toast('Passwords do not match.', 'error'); return; }
+    try {
+      const { error } = await sb.auth.updateUser({ password: nw });
+      if (error) throw error;
+      e.target.reset();
+      toast('Password updated.', 'success');
+    } catch (err) {
+      toast(err.message || 'Could not update password.', 'error');
+    }
+  });
+
+  window.addEventListener('resize', debounce(() => {
+    if (RUNTIME.view === 'roadmap') layoutPaths();
+  }, 160));
+  window.addEventListener('load', () => {
+    if (RUNTIME.view === 'roadmap') layoutPaths();
+  });
+}
+
+/* ============================================================================
+   BOOT
+   ========================================================================== */
+let booted = false;
+async function boot() {
+  if (booted) return;
+  booted = true;
+
+  loadState();
+  initEvents();
+  initFeedbackForm();
+  setInterval(tickCountdowns, 1000);
+
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) {
+      const ok = await fetchLiveData();
+      if (ok) {
+        initRuntimeTimes();
+        state.authed = true;
+        showApp();
+        return;
+      }
+    }
+  } catch (err) {
+    console.error('[Zaytuna] Session check failed:', err);
+  }
+
+  showLogin();
+}
+
+document.addEventListener('DOMContentLoaded', boot);
+if (document.readyState === 'interactive' || document.readyState === 'complete') boot();
+})();
+</script>
+</body>
+</html>
